@@ -1,0 +1,11 @@
+{
+  "project_url": "https://ado.sharepoint.vn/Projects/2024-FAN-EofficeV4",
+  "repos": [
+    "backend-rfa"
+  ],
+  "branches": [
+    "v2.0.11",
+    "v2.0.12"
+  ],
+  "base": null
+}

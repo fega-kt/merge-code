@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADO Branch Diff</title>
+<style>
+:root{--bg:#fff;--fg:#1d2430;--mut:#667085;--line:#e3e7ee;--card:#f7f8fa;--acc:#2563eb;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e9ef;--mut:#9aa4b2;--line:#2a313b;--card:#1b2027;--acc:#6ea0ff;--warn:#f0b35a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,Segoe UI,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 12px}h2{font-size:16px;margin:24px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px}
+input,textarea,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+textarea{width:100%;min-height:90px}input[type=text],input[type=password]{width:100%}
+button{cursor:pointer}button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:200px}
+.repos{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:4px 8px;margin-top:8px}
+.repos label{display:block;padding:1px 0}.mut{color:var(--mut)}.warn{color:var(--warn)}
+table{border-collapse:collapse;margin:6px 0}th,td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+td.cell{cursor:pointer}td.diag{background:var(--card);color:var(--mut);cursor:default}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc);width:0}
+.drill{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;margin:6px 0;max-height:260px;overflow:auto;font-size:13px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);padding:0;width:min(920px,94vw);max-height:86vh;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg{display:flex;flex-direction:column;max-height:86vh}
+.dlg-h{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.dlg-h h3{margin:0;font-size:16px}.dlg-h .x{margin-left:auto;font-size:18px;line-height:1;padding:2px 9px}
+.dlg-t{padding:10px 18px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card)}
+.dlg-b{padding:10px 18px 18px;overflow:auto}
+.tk{border:1px solid var(--line);border-radius:8px;margin-top:8px;background:var(--card)}
+.tk>summary{cursor:pointer;padding:8px 12px;display:flex;gap:8px;align-items:baseline;list-style:none}
+.tk>summary::-webkit-details-marker{display:none}
+.tk>summary::before{content:"▸";color:var(--mut);width:10px}.tk[open]>summary::before{content:"▾"}
+.tk .ttl{flex:1;min-width:0}.tk .cm{padding:0 12px 10px 30px}
+.badge{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.badge.id{background:var(--acc);color:#fff;border-color:var(--acc)}
+.badge.warn{color:var(--warn);border-color:var(--warn)}
+.cmr{padding:3px 0;border-top:1px dashed var(--line);display:flex;gap:8px;align-items:baseline}
+.cmr:first-child{border-top:0}.cmr .meta{color:var(--mut);white-space:nowrap;font-size:12px}
+details.cfd{margin:4px 0}details.cfd>summary{cursor:pointer}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.cf pre{margin:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:auto;max-height:260px;font:12px/1.4 ui-monospace,Consolas,monospace;white-space:pre}
+.cfh{font-size:12px;padding:2px 0;font-weight:600}.cfh.a{color:#16a34a}.cfh.b{color:#dc2626}
+a.l{color:var(--acc);text-decoration:none}a.l:hover{text-decoration:underline}
+</style>
+</head>
+<body><div class="wrap">
+<h1>ADO Branch Diff <span class="mut" style="font-size:13px"><span id="projName"></span> · chỉ đọc</span></h1>
+
+<div class="card">
+  <div class="row">
+    <div class="grow"><select id="proj" style="width:100%"></select></div>
+    <div class="grow"><input id="pat" type="password" placeholder="PAT (quyền Code: Read)"></div>
+    <button id="btnConnect" class="pri">Kết nối</button>
+    <span id="connMsg" class="mut"></span>
+  </div>
+</div>
+
+<div class="card" id="setup" hidden>
+  <div class="row"><b>Repo</b><input id="filter" type="text" class="grow" placeholder="Lọc repo...">
+    <button id="selVisible">Chọn đang hiện</button><button id="selBE">backend-*</button>
+    <button id="selFE">frontend-*</button><button id="selNone">Bỏ chọn</button>
+    <span id="selCount" class="mut"></span></div>
+  <div class="repos" id="repoList"></div>
+  <div class="row" style="margin-top:10px;align-items:flex-start">
+    <div class="grow"><b>Branch cần so sánh</b> <span class="mut">(mỗi dòng 1 branch hoặc cách nhau bằng dấu phẩy)</span>
+      <textarea id="branches" placeholder="kdi&#10;sun&#10;fecon&#10;afo&#10;phulong"></textarea></div>
+    <div style="min-width:220px"><b>Nhánh base</b> <span class="mut">(tùy chọn)</span>
+      <input id="base" type="text" placeholder="vd: v4">
+      <div style="margin-top:8px"><button id="btnScan" class="pri">Quét</button></div></div>
+  </div>
+  <div class="bar" id="barWrap" style="margin-top:10px" hidden><i id="bar"></i></div>
+  <div class="mut" id="prog"></div>
+</div>
+
+<div class="card" id="dryCard" hidden>
+  <b>Merge thử</b> <span class="mut">(đo số conflict thật bằng git trên máy bạn, không push, không sửa branch nào; dùng repo và branch đã chọn ở trên)</span>
+  <div class="row" style="margin-top:8px">
+    <div class="grow"><input id="dryRoot" type="text" placeholder="Thư mục chứa các bản clone, vd: D:\project"></div>
+    <button id="btnPick" type="button">📁 Chọn thư mục...</button>
+    <div style="min-width:200px"><input id="dryStart" type="text" placeholder="Branch xuất phát (bỏ trống = tự chọn)"></div>
+    <label><input type="checkbox" id="dryFetch" checked> git fetch</label>
+    <button id="btnDry" class="pri">Chạy merge thử</button>
+  </div>
+  <div class="bar" id="dryBarWrap" style="margin-top:10px" hidden><i id="dryBar"></i></div>
+  <div class="mut" id="dryProg"></div>
+  <div id="dryRes"></div>
+</div>
+
+<div id="results"></div>
+<dialog id="dlg"></dialog>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let repos=[], selected=new Set(), lastRes=null, lastBranches=[];
+const api=async(p,body)=>{
+  const r=await fetch(p,body?{method:'POST',body:JSON.stringify(body)}:{});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status); return j;
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderRepos(){
+  const f=$('filter').value.toLowerCase();
+  $('repoList').innerHTML=repos.filter(r=>r.name.toLowerCase().includes(f)).map(r=>
+    `<label><input type="checkbox" data-n="${esc(r.name)}" ${selected.has(r.name)?'checked':''}> ${esc(r.name)}</label>`).join('');
+  $('selCount').textContent=`Đã chọn ${selected.size}/${repos.length}`;
+}
+$('repoList').addEventListener('change',e=>{
+  const n=e.target.dataset.n; if(!n)return;
+  e.target.checked?selected.add(n):selected.delete(n); renderRepos();
+});
+$('filter').oninput=renderRepos;
+const visible=()=>repos.filter(r=>r.name.toLowerCase().includes($('filter').value.toLowerCase())).map(r=>r.name);
+$('selVisible').onclick=()=>{visible().forEach(n=>selected.add(n));renderRepos()};
+$('selBE').onclick=()=>{repos.filter(r=>/^backend-/i.test(r.name)).forEach(r=>selected.add(r.name));renderRepos()};
+$('selFE').onclick=()=>{repos.filter(r=>/^frontend-/i.test(r.name)).forEach(r=>selected.add(r.name));renderRepos()};
+$('selNone').onclick=()=>{selected.clear();renderRepos()};
+
+async function afterConnect(list,cfg){
+  repos=list; $('setup').hidden=false; $('dryCard').hidden=false;
+  if(cfg){ (cfg.repos||[]).forEach(n=>selected.add(n));
+    if(cfg.branches&&!$('branches').value) $('branches').value=cfg.branches.join('\n');
+    if(cfg.base&&!$('base').value) $('base').value=cfg.base; }
+  $('connMsg').textContent=`Đã kết nối · ${repos.length} repo`; renderRepos();
+}
+$('btnConnect').onclick=async()=>{
+  $('connMsg').textContent='Đang kết nối...';
+  try{ const j=await api('/api/connect',{pat:$('pat').value,project_url:$('proj').value}); const s=await api('/api/state');
+    PU=(s.projectUrl||'').replace(/\/$/,''); showProj(s);
+    selected.clear(); await afterConnect(j.repos,s.config);
+  }catch(e){ $('connMsg').innerHTML=`<span class="warn">${esc(e.message)}</span>`; }
+};
+function showProj(s){
+  const cur=(s.projectUrl||'').replace(/\/$/,''), list=(s.projects||[]).map(u=>u.replace(/\/$/,''));
+  if(cur&&!list.includes(cur)) list.push(cur);
+  $('proj').innerHTML=list.map(u=>`<option value="${esc(u)}"${u===cur?' selected':''}>${esc(u.split('/').pop())}</option>`).join('');
+  $('projName').textContent=cur.split('/').pop();
+}
+(async()=>{ try{ const s=await api('/api/state'); showProj(s);
+  if(s.connected) await afterConnect(s.repos,s.config);
+  else if(s.hasEnvPat) $('connMsg').textContent='Đã có ADO_PAT trong môi trường, bấm Kết nối (để trống ô PAT).';
+}catch(e){} })();
+
+$('btnScan').onclick=async()=>{
+  const branches=$('branches').value.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);
+  if(!selected.size||branches.length<2){alert('Chọn ít nhất 1 repo và nhập ít nhất 2 branch');return;}
+  $('btnScan').disabled=true; $('results').innerHTML=''; $('barWrap').hidden=false;
+  try{
+    const {id}=await api('/api/scan',{repos:[...selected],branches,base:$('base').value});
+    for(;;){
+      const j=await api('/api/job?id='+id);
+      $('bar').style.width=(100*j.done/j.total)+'%';
+      $('prog').textContent=`${j.done}/${j.total} repo · ${j.current||''}`;
+      if(j.status==='done'){lastRes=j.results;lastBranches=j.branches;render(j);break;}
+      if(j.status==='error'){throw new Error(j.error);}
+      await new Promise(r=>setTimeout(r,1000));
+    }
+  }catch(e){ $('prog').innerHTML=`<span class="warn">${esc(e.message)}</span>`; }
+  $('btnScan').disabled=false;
+};
+
+try{ $('dryRoot').value=localStorage.getItem('dryRoot')||''; }catch(e){}
+$('btnPick').onclick=async()=>{
+  $('btnPick').disabled=true;
+  try{ const j=await api('/api/pickfolder',{initial:$('dryRoot').value.trim()}); if(j.path) $('dryRoot').value=j.path; }
+  catch(e){ $('dryProg').innerHTML=`<span class="warn">${esc(e.message)}</span>`; }
+  $('btnPick').disabled=false;
+};
+$('btnDry').onclick=async()=>{
+  const branches=$('branches').value.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);
+  const root=$('dryRoot').value.trim();
+  if(!selected.size||branches.length<2||!root){alert('Chọn ít nhất 1 repo, nhập ít nhất 2 branch và thư mục chứa các bản clone');return;}
+  try{ localStorage.setItem('dryRoot',root); }catch(e){}
+  $('btnDry').disabled=true; $('dryRes').innerHTML=''; $('dryBarWrap').hidden=false; $('dryBar').style.width='0';
+  try{
+    await api('/api/dryrun',{root,repos:[...selected],branches,start:$('dryStart').value,fetch:$('dryFetch').checked});
+    for(;;){
+      const j=await api('/api/dryjob');
+      $('dryBar').style.width=(100*j.done/j.total)+'%';
+      $('dryProg').textContent=`${j.done}/${j.total} repo · ${j.current||''}`;
+      if(j.status==='done'){renderDry(j);break;}
+      if(j.status==='error') throw new Error(j.error);
+      await new Promise(r=>setTimeout(r,1500));
+    }
+  }catch(e){ $('dryProg').innerHTML=`<span class="warn">${esc(e.message)}</span>`; }
+  $('btnDry').disabled=false;
+};
+function dryFile(f,d){
+  if(!d) return `<div><code>${esc(f)}</code></div>`;
+  const n=d.hunks.length, tot=d.total??n;
+  const body=d.hunks.length?d.hunks.map(h=>`<div class="mut" style="margin-top:6px">Dòng ${h.line}</div>
+    <div class="cf"><div><div class="cfh a">Đã có trước (xuất phát + các branch đã gộp)</div><pre>${esc(h.ours)}</pre></div>
+    <div><div class="cfh b">Branch đang gộp vào</div><pre>${esc(h.theirs)}</pre></div></div>`).join('')
+    +(tot>n?`<div class="mut">… còn ${tot-n} đoạn nữa</div>`:''):`<div class="mut">${esc(d.note||'Không đọc được nội dung conflict')}</div>`;
+  return `<details class="cfd"><summary><code>${esc(f)}</code> <span class="badge">${tot} đoạn</span></summary>${body}</details>`;
+}
+function renderDry(j){
+  let h=`<div class="row" style="margin:8px 0"><b>Xuất:</b><a href="/api/dryexport?type=csv"><button>CSV</button></a><a href="/api/dryexport?type=md"><button>Markdown</button></a></div>
+   <div class="mut"><b>Độc lập</b> = merge riêng branch đó vào branch xuất phát. <b>Tích luỹ</b> = merge lần lượt (lệch ít → nhiều), conflict tự giải để đi tiếp nên là ước lượng.</div>`;
+  j.results.forEach(r=>{
+    h+=`<h2>${esc(r.repo)}${r.start?` <span class="mut" style="font-size:13px">xuất phát: ${esc(r.start)}</span>`:''}</h2>`;
+    r.notes.forEach(n=>h+=`<div class="warn">⚠ ${esc(n)}</div>`);
+    if(r.rows.length){
+      h+='<table><tr><th>Branch gộp vào</th><th>Commit mang vào</th><th>Conflict độc lập</th><th>Conflict tích luỹ</th></tr>'+
+        r.rows.map(x=>`<tr><td>${esc(x.branch)}</td><td>${x.commits}</td><td>${x.indep.length}</td><td>${x.cum.length}</td></tr>`).join('')+'</table>';
+      r.rows.filter(x=>x.cum.length).forEach(x=>{
+        h+=`<details><summary>${esc(x.branch)}: ${x.cum.length} file conflict (tích luỹ)</summary><div class="drill">`+
+          x.cum.slice(0,300).map(f=>dryFile(f,x.detail?.[f])).join('')+'</div></details>';
+      });
+    }
+  });
+  $('dryRes').innerHTML=h;
+}
+
+function color(v,max){ if(v==null||v===0||!max) return ''; const a=Math.min(.55,.1+.45*v/max);
+  return `background:rgba(220,80,60,${a.toFixed(2)})`; }
+
+let mode='ticket', lastJob=null;
+function render(j){
+  lastJob=j; const B=j.branches, T=mode==='ticket', U=T?'ticket':'commit';
+  const cal=j.results[0]?.calibration, id=j.id;
+  const calHtml=cal?(cal.error?`<div class="warn">⚠ ${esc(cal.error)}</div>`:
+    `<div class="mut">Hiệu chỉnh chiều API (${esc(cal.repo)}/${esc(cal.branch)}): ma trận ${cal.diff_inverted?'đã đảo':'giữ nguyên'}, list commit ${cal.batch_inverted?'đã đảo':'giữ nguyên'}</div>`):'';
+  const ex=(t,l)=>`<a href="/api/export?id=${id}&type=${t}&mode=${mode}"><button>${l}</button></a>`;
+  let html='<h2>Kết quả</h2>'+calHtml+
+    `<div class="row"><b>Đếm theo:</b><label><input type="radio" name="mode" value="ticket" ${T?'checked':''}> Ticket</label>
+     <label><input type="radio" name="mode" value="commit" ${T?'':'checked'}> Commit</label>
+     <span style="width:16px"></span><b>Xuất:</b>${ex('xlsx','⬇ Excel (.xlsx)')}${ex('md','Markdown')}${ex('matrix','CSV ma trận')}${ex('tickets','CSV ticket lệch')}${ex('commits','CSV commit lệch')}</div>`;
+  j.results.forEach((r,ri)=>{
+    const M=(T&&r.matrix_ticket)?r.matrix_ticket:r.matrix;
+    const vals=B.flatMap(a=>B.map(b=>a!==b?M[a]?.[b]:null)).filter(v=>v!=null); const max=Math.max(0,...vals);
+    html+=`<h2>${esc(r.repo)}</h2>`;
+    r.errors.forEach(e=>html+=`<div class="warn">⚠ ${esc(e)}</div>`);
+    const miss=B.filter(b=>!r.found[b]); if(miss.length) html+=`<div class="mut">Không có branch: ${miss.map(esc).join(', ')}</div>`;
+    html+=`<div class="mut">Ô [hàng X][cột Y] = số ${U} X còn thiếu so với Y (Y có mà X chưa có)${T?' (+N = commit không có ticket)':''} · bấm ô để xem chi tiết</div><table><tr><th>thiếu \\ so với</th>${B.map(b=>`<th>${esc(b)}</th>`).join('')}</tr>`;
+    B.forEach(b=>{ html+=`<tr><th>${esc(b)}</th>`+B.map(a=>{
+      const v=M[a]?.[b];
+      if(a===b) return '<td class="diag">–</td>';
+      if(v==null) return '<td class="diag">n/a</td>';
+      const nn=T?(r.no_ticket?.[a]?.[b]||[]).length:0;
+      return `<td class="cell" style="${color(v,max)}" data-r="${ri}" data-a="${esc(a)}" data-b="${esc(b)}">${v}${nn?` <small class="mut" title="${nn} commit không có ticket">+${nn}</small>`:''}</td>`;}).join('')+'</tr>'; });
+    html+='</table>';
+    const vb=Object.entries(r.vs_base||{});
+    if(vb.length) html+=`<div class="mut">So với base <b>${esc(j.base)}</b>:</div><table><tr><th>branch</th><th>ahead</th><th>behind</th><th>file đổi</th></tr>`+
+      vb.map(([b,v])=>`<tr><td>${esc(b)}</td><td>${v.ahead}</td><td>${v.behind}</td><td>${v.files}</td></tr>`).join('')+'</table>';
+    if(r.base_info?.auto) html+=`<div class="mut">Base tự tìm: điểm gốc chung <code>${esc(r.base_info.ref.slice(0,8))}</code> (chưa nhập Base)</div>`;
+    if(r.conflicts.length) html+=`<details><summary>${r.conflicts.length} file nhiều branch cùng sửa, nội dung khác nhau (nguy cơ conflict)</summary><div class="drill">`+
+      r.conflicts.slice(0,300).map(c=>`<div><code>${esc(c.file)}</code> <span class="mut">— ${c.branches.map(esc).join(', ')}</span></div>`).join('')+'</div></details>';
+  });
+  $('results').innerHTML=html;
+  $('results').querySelectorAll('input[name=mode]').forEach(i=>i.onchange=()=>{mode=i.value;render(j);});
+  $('results').querySelectorAll('td.cell').forEach(td=>td.onclick=()=>openDetail(lastRes[td.dataset.r],td.dataset.a,td.dataset.b));
+}
+
+let PU='';
+api('/api/state').then(st=>PU=(st.projectUrl||'').replace(/\/$/,'')).catch(()=>{});
+const dlg=()=>$('dlg');
+dlg().addEventListener('click',e=>{ if(e.target===dlg()) dlg().close(); });
+
+function openDetail(r,a,b){
+  const T=mode==='ticket', U=T?'ticket':'commit';
+  if(!r.commits){ dlg().innerHTML='<div class="dlg"><div class="dlg-b warn">Kết quả không có danh sách commit. Server đang chạy bản cũ: tắt (Ctrl+C), chạy lại <code>python ado_diff.py serve</code> rồi quét lại.</div></div>'; dlg().showModal(); return; }
+  const cUrl=c=>PU?`${PU}/_git/${encodeURIComponent(r.repo)}/commit/${c.id}`:'';
+  const wUrl=id=>PU?`${PU}/_workitems/edit/${id}`:'';
+  const link=(u,t,cls='l')=>u?`<a class="${cls}" href="${u}" target="_blank" rel="noopener">${t}</a>`:t;
+  const crow=c=>`<div class="cmr"><code>${link(cUrl(c),c.id.slice(0,8))}</code><span class="meta">${esc(c.date)} · ${esc(c.author)}</span><span>${esc(c.subject)}${(c.prs||[]).map(id=>` <span class="badge">${link(PU?`${PU}/_git/${encodeURIComponent(r.repo)}/pullrequest/${id}`:'','PR '+id)}</span>`).join('')}</span></div>`;
+  let items; // [{key,text,html,both,n}]
+  if(T&&r.tickets){
+    items=(r.tickets[a]?.[b]||[]).map(g=>({both:g.both, id:g.ticket,
+      text:(g.ticket+' '+g.title+' '+g.commits.map(c=>c.id+' '+c.author+' '+c.subject).join(' ')).toLowerCase(),
+      html:`<details class="tk"><summary><span class="badge id">${link(wUrl(g.ticket),'#'+esc(g.ticket),'')}</span><span class="ttl">${esc(g.title)}</span>${g.both?'<span class="badge warn" title="Ticket này cũng có commit khác ở bên kia (cherry-pick hoặc làm dở), cần soi tay">⚠ 2 bên</span>':''}<span class="badge">${g.commits.length} commit</span></summary><div class="cm">${g.commits.map(crow).join('')}</div></details>`}));
+    const nt=r.no_ticket?.[a]?.[b]||[];
+    if(nt.length) items.push({both:false,id:'',text:'không ticket '+nt.map(c=>c.id+' '+c.author+' '+c.subject).join(' ').toLowerCase(),
+      html:`<details class="tk"><summary><span class="badge">không ticket</span><span class="ttl mut">Commit không gắn work item / không ghi số ticket trong message</span><span class="badge">${nt.length} commit</span></summary><div class="cm">${nt.map(crow).join('')}</div></details>`});
+  } else {
+    items=(r.commits[a]?.[b]||[]).map(c=>({both:false,id:(c.workItems||[])[0]||'',text:(c.id+' '+c.author+' '+c.subject).toLowerCase(),html:`<div class="tk" style="padding:6px 12px">${crow(c)}</div>`}));
+  }
+  const nWarn=items.filter(i=>i.both).length;
+  dlg().innerHTML=`<div class="dlg"><div class="dlg-h"><div><h3>${esc(r.repo)}: <span class="badge id">${esc(a)}</span> có mà <span class="badge">${esc(b)}</span> chưa có</h3>
+    <div class="mut"><span id="cnt"></span></div></div><button class="x" id="dx" title="Đóng (Esc)">×</button></div>
+    <div class="dlg-t"><input id="dq" type="text" placeholder="Lọc theo ticket, tác giả, nội dung..." style="flex:1;min-width:200px">
+    ${T&&nWarn?`<label><input type="checkbox" id="dw"> Chỉ ⚠ 2 bên (${nWarn})</label>`:''}
+    ${T?'<button id="dopen">Mở hết</button><button id="dshut">Thu gọn</button>':''}<button id="dcopy">Copy ID ticket</button></div>
+    <div class="dlg-b" id="dbody"></div></div>`;
+  const draw=()=>{
+    const q=$('dq').value.trim().toLowerCase(), onlyW=$('dw')?.checked;
+    const vis=items.filter(i=>(!q||i.text.includes(q))&&(!onlyW||i.both));
+    $('dbody').innerHTML=vis.map(i=>i.html).join('')||'<div class="mut">Không có kết quả.</div>';
+    $('cnt').textContent=`${vis.length}/${items.length} ${U}`+(r.commits&&items.length>=500?' · có thể bị cắt ở 500 commit':'');
+    return vis;
+  };
+  draw();
+  $('dq').oninput=draw; if($('dw')) $('dw').onchange=draw;
+  $('dx').onclick=()=>dlg().close();
+  if($('dopen')){ $('dopen').onclick=()=>$('dbody').querySelectorAll('details').forEach(d=>d.open=true);
+    $('dshut').onclick=()=>$('dbody').querySelectorAll('details').forEach(d=>d.open=false); }
+  $('dcopy').onclick=async()=>{ const ids=[...new Set(draw().map(i=>i.id).filter(Boolean))].join('\n');
+    try{await navigator.clipboard.writeText(ids); $('dcopy').textContent='Đã copy ✓';}catch(e){$('dcopy').textContent='Không copy được';}
+    setTimeout(()=>$('dcopy').textContent='Copy ID ticket',1500); };
+  dlg().showModal(); $('dq').focus();
+}
+</script>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "customer": {
+    "label": "v35 (deploy/doji)",
+    "root": "D:\\temp7",
+    "repos": ["ngo-backend", "ngo-frontend"]
+  },
+  "release": {
+    "label": "v4 (v2.0.16)",
+    "root": "D:\\temp7\\v4",
+    "repos": ["backend-rfa", "backend-core", "backend-core-entity", "backend-core-lib",
+              "frontend-rfa", "frontend-admin", "frontend-core"]
+  },
+  "fork_date": "2024-10-08",
+  "frontend_marker": "frontend",
+  "container_dirs": ["libs", "apps", "jobs", "clients", "01.libs", "02.apps"],
+  "scope_modules": ["be/rfa", "be/rfa-jobs", "be/core", "be/core-service", "be/core-shared", "be/core-jobs",
+                    "be/api", "fe/rfa", "fe/core", "fe/home", "fe/admin", "fe/main"],
+  "out": "report/compare"
+}

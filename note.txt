@@ -1,0 +1,21 @@
+- nhiều branch phát triển song song nên rất dễ confict => AI + dev check 
+- cùng chức năng nhưng ở 2 branch xử lý theo 2 hướng khác nhau 
+    => xem có khác gì logic k rồi chốt dùng 1 hướng
+- chức năng a của branch a1 có thể ảnh hưởng đến chức năng b1 của branch b mặc dù code lúc merge k config
+- bên a có tính năng a1, bên b có tính năng b1 => merge thì có cần setting k hay là sau này khách hàng nào cũng có
+- các code có logic xung đột nhau
+- logic riêng khách nằm thẳng trong file dùng chung (workflow-*.service, request.dal...) không có công tắc,
+ hiện tách khách bằng branch chứ không bằng cờ
+    => làm sao để xác định logic ở 1 branch riêng (hiện tại) có áp dụng dùng chung cho tất cả các khách hàng 
+    => để xác định làm config bật tắt hay như nào
+- phạm vi test khá rộng => chắc sẽ dùng AI test 
+    - test cú pháp code => AI quest
+    - test logic tính năng => nên có tài liệu srs sau đấy AI dự vào đấy để check xem xung đột đâu k
+- lượng code thay đổi lớn => chắc sẽ dùng AI review
+- 1 số logic ở app khách hàng đã bỏ nhưng mà khách hàng khác vẫn dùng 
+    => merge vào thì khác hàng đang dùng sẽ mất tính năng 
+    => ví dụ app xe của Fecon trước vẫn dùng chung với rfa 
+    => các bên khác đã xóa nhưng mà bên Fecon vẫn dùng 
+    => hôm nọ có task merge xong phải revert cái task xóa xe đấy ở branch Fecon
+
+- gộp api, giữ cũ => xóa sau 
