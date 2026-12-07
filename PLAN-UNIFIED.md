@@ -63,7 +63,7 @@ Xử lý 3 case:
 | **Cũ không, mới có** | Lấy cả hai. Ghi log, test với config của khách, **thông báo PM**. Đổi luồng cũ của khách thì bọc cờ, mặc định tắt |
 | **Cả hai có, conflict** | Xác định logic được cập nhật. Đưa **phương án cấu hình được**. Theo SRS nếu SRS rõ. Chưa rõ thì dừng và hỏi (loại F) |
 
-- Chốt cơ chế cấu hình (BE đọc `AppSetting` `feature.<tên>`, FE đọc cờ lúc chạy, mặc định tắt) và **ma trận khách × cờ**.
+- Chốt cơ chế cấu hình (BE đọc `AppSetting` (tên theo quy ước enum `AppSettingCode`: IN HOA, tiền tố theo miền, hậu tố `_ENABLED`, không chứa tên khách), FE đọc cờ lúc chạy, mặc định tắt) và **ma trận khách × cờ**.
 - Đầu ra: SRS chuẩn, sổ, ma trận cờ, log gửi PM, danh sách điểm F gửi người quyết.
 
 ### GĐ6. Merge, test AI bằng AI-delivery

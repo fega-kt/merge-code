@@ -81,7 +81,7 @@ Với **mỗi khách** làm cùng một quy trình:
 - Tính năng bị bỏ ở bản nền nhưng khách vẫn dùng (app xe Fecon).
 - Gộp API: giữ API cũ, xóa sau.
 
-**Cơ chế cấu hình:** BE đọc `AppSetting` `feature.<tên>`, FE đọc cờ lúc chạy, mặc định tắt. Đầu ra là **ma trận khách × cờ** để PM duyệt.
+**Cơ chế cấu hình:** BE đọc `AppSetting`, FE đọc cờ lúc chạy (`getSettingAsBoolean`), mặc định tắt. Tên khóa theo quy ước enum `AppSettingCode` hiện có: IN HOA, gạch dưới, tiền tố theo miền, hậu tố `_ENABLED`, không chứa tên khách. Đầu ra là **ma trận khách × cờ** để PM duyệt.
 
 **Xong khi:** `LEDGER.md` không còn điểm "chưa rõ" (hoặc đã gửi người quyết có hạn trả lời), ma trận cờ được duyệt, SRS chuẩn đã chốt.
 
@@ -138,7 +138,7 @@ Trên **bản sao DB** của từng khách, tuyệt đối không chạy lên DB
 | D6 | UAT với người dùng Doji, chạy thử cutover, kế hoạch lùi | 1 tuần | Go/no-go |
 
 **Cách xử lý từng case ở Doji:**
-- **Doji có, `v3.0.0` không (109 mục):** hỏi "khách khác có dùng không". Có thì gộp một implementation. Chỉ Doji dùng thì bọc cờ `feature.doji_*`, mặc định tắt. Chỉ chấp nhận bỏ khi PM Doji xác nhận bằng văn bản.
+- **Doji có, `v3.0.0` không (109 mục):** hỏi "khách khác có dùng không". Có thì gộp một implementation. Chỉ Doji dùng thì bọc cờ AppSetting `<MIỀN>_<TÍNH_NĂNG>_ENABLED` (không chứa tên khách), mặc định tắt. Chỉ chấp nhận bỏ khi PM Doji xác nhận bằng văn bản.
 - **`v3.0.0` có, Doji không (286 mục):** nhận. Chạy test với config Doji. Báo PM, tính năng nào đổi luồng cũ của Doji thì mặc định tắt.
 - **Cả hai có, khác nhau (216 mục):** theo SRS nếu SRS rõ. Không rõ thì dừng và hỏi. Hai logic cùng hợp lệ thì thành cấu hình.
 

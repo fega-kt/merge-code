@@ -13,7 +13,7 @@
    `ID | vùng | case (1/2/3) | SRS ref | bằng chứng cũ (file:dòng) | bằng chứng mới (file:dòng) | nhãn A-F | cờ | migrate? | test ID | người quyết | trạng thái`.
    Nguồn đổ vào: bảng mục 21 của `FEATURES-V35-VS-V4.md` (611 mục: Mới 286 / Bỏ 109 / Cập nhật 216) và `report/deep/`, `report/inventory/`.
 2. **Chốt cơ chế cờ theo khách** (điều kiện bắt buộc trước khi xử lý case 1 và 2):
-   - BE: một service đọc `AppSetting` (tên theo quy ước `feature.<tên>`), mặc định **tắt**, seed giá trị theo khách.
+   - BE: một service đọc `AppSetting` (tên theo quy ước enum `AppSettingCode`: IN HOA, tiền tố theo miền, hậu tố `_ENABLED`, không chứa tên khách), mặc định **tắt**, seed giá trị theo khách.
    - FE: cờ lấy từ cấu hình chạy (runtime), không bake lúc build, để một bản build dùng cho nhiều khách.
    - Mỗi cờ ghi trong ma trận **khách × cờ**, kèm nhãn "tạm" hoặc "lâu dài".
 3. **Chốt người quyết** cho từng vùng (BE RFA, BE Core, FE RFA, FE Core, Admin) để điểm loại F không bị treo.

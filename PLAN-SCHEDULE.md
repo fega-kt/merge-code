@@ -57,7 +57,7 @@ Kiểm nhiều lớp: quét ticket → diff giải thích được → build/typ
 ### 5.2. Việc chuẩn bị chung (trước khi xử lý từng điểm)
 
 1. Lập sổ `LEDGER.md`, mỗi điểm lệch một dòng: ID, case, SRS ref, bằng chứng cũ và mới (file:dòng), nhãn A-F, cờ, có migrate không, test ID, người quyết, trạng thái. Nguồn: mục 21 của `FEATURES-V35-VS-V4.md` (611 mục).
-2. Chốt cơ chế cờ theo khách (BE đọc AppSetting `feature.<tên>`, FE đọc cấu hình lúc chạy). Mặc định tắt. Lập ma trận khách × cờ.
+2. Chốt cơ chế cờ theo khách (BE đọc AppSetting (tên theo quy ước enum `AppSettingCode`: IN HOA, tiền tố theo miền, hậu tố `_ENABLED`, không chứa tên khách), FE đọc cấu hình lúc chạy). Mặc định tắt. Lập ma trận khách × cờ.
 3. Chốt người quyết cho từng vùng (BE RFA, BE Core, FE RFA, FE Core, Admin).
 4. Đóng băng baseline: tag v4, build xanh gốc.
 
