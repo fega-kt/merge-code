@@ -18,4 +18,28 @@
     => các bên khác đã xóa nhưng mà bên Fecon vẫn dùng 
     => hôm nọ có task merge xong phải revert cái task xóa xe đấy ở branch Fecon
 
+- lấy setting prod
+- srs khách hàng, tính năng khách hàng
+- list các tính năng lệch ra để chốt dựa vào setting tính năng có merge hay k
+- migrate data, cái nào sửa code đc nhanh thì sửa để migrate chứ k giữa 2 setting giống nhau
 - gộp api, giữ cũ => xóa sau 
+merge xong thì test bằng e2e
+
+
+- v4 mới nhất
+- srs mới nhất
+- phân tích vênh giữa srs và code
+    + fix các bug anbm
+    + bỏ code thừa
+    + tối ưu hiệu năng
+- ốp ai devery vào bản mới nhất
+    + ba -> dev -> test
+    + nâng cấp test full đọc từ srs chứ k đọc từ story, task
+- chuẩn bị các version khách hàng
+    + diff lệch giữa các khách hàng => srs chuẩn
+        + cũ có - mới k có: lấy cả 2 => nếu các cũ có thì nên gộp
+        + cũ k có - mới có: lấy cả 2
+        + cả 2 có  nhưng confict: xác định logic update
+- merge: test ai từ ai devery
+- check config và migrate data gì hay k
+
