@@ -1,5 +1,7 @@
 # Tính năng conflict Doji và `v3.0.0`: 101 điểm, cách mỗi bên xử lý và đề xuất giải
 
+> **Quy ước tên:** `v3.0.0` là nhánh/tag `v3.0.0` của 7 repo v4 trong `D:	emp74` (nền để Doji lên). **Không phải** `v3.5` hay `v35`: đó là phiên bản code của Doji (nhánh `deploy/doji`, repo `ngo-backend`, `ngo-frontend`).
+
 > Đây là **file duy nhất** cho phần conflict. Mỗi dòng có: Doji xử lý thế nào, `v3.0.0` xử lý thế nào, đề xuất giải, rủi ro. Quy tắc: **`v3.0.0` thắng khi trùng**, Doji chuyển đổi dữ liệu và cấu hình. Đề xuất do AI đọc code, **chưa người duyệt, chưa chạy thật**.
 
 > Hai cột "Doji xử lý" và "v3.0.0 xử lý" lấy từ rà soát lần 1. Lần kiểm lại sau phát hiện một số mô tả đó sai hoặc thiếu. Dòng nào bị sửa có đánh dấu **(lần 1 có chỗ sai)** ở cột Tính năng. Khi cột mô tả mâu thuẫn với cột "Cách làm cụ thể", **tin cột "Cách làm cụ thể"**, vì cột này đã đọc lại code.

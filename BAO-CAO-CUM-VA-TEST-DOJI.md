@@ -1,5 +1,7 @@
 # Cụm chức năng, ảnh hưởng chéo và danh sách ca test: Doji lên `v3.0.0`
 
+> **Quy ước tên:** `v3.0.0` là nhánh/tag `v3.0.0` của 7 repo v4 trong `D:	emp74` (nền để Doji lên). **Không phải** `v3.5` hay `v35`: đó là phiên bản code của Doji (nhánh `deploy/doji`, repo `ngo-backend`, `ngo-frontend`).
+
 > Làm tiếp từ `BAO-CAO-RA-SOAT-DOJI.md` (611 mục). Gom mục vào cụm bằng luật từ khóa trên tên và mô tả, nên **có thể xếp nhầm vài mục**. Ca test là **bản nháp sinh từ dữ liệu rà soát**, chưa sinh từ SRS và chưa có người duyệt. Cần đối chiếu SRS khi chạy qua AI-delivery.
 
 ## 1. Các cụm chức năng và thứ tự merge đề xuất

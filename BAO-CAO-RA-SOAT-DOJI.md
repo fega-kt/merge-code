@@ -1,5 +1,7 @@
 # Báo cáo rà soát: Doji (`deploy/doji`) lên nền `v3.0.0`
 
+> **Quy ước tên:** `v3.0.0` là nhánh/tag `v3.0.0` của 7 repo v4 trong `D:	emp74` (nền để Doji lên). **Không phải** `v3.5` hay `v35`: đó là phiên bản code của Doji (nhánh `deploy/doji`, repo `ngo-backend`, `ngo-frontend`).
+
 > Phạm vi: app RFA + core + admin (611 mục). Chưa gồm AM/TMS, DMS, TVTL, Intranet, Dataroom.
 > Cách làm: 6 agent AI đọc code của Doji (`D:\temp7\ngo-backend`, `ngo-frontend`) và nền `v3.0.0` (`D:\temp7\v4\*`), kiểm lại từng mục của bảng kiểm kê cũ (`FEATURES-V35-VS-V4.md`, lập với `v2.0.16`). Chưa chạy ứng dụng, chưa test động.
 > **Chưa có người duyệt.** 74 mục ghi "Suy luận" (chưa đọc đủ code hai phía), còn lại ghi "Mã". Chi tiết từng vùng ở `report/ra-soat/*.md`.

@@ -1,5 +1,7 @@
 # Doji lên `v3.0.0`, quy tắc "v4 thắng": cần chuyển đổi những gì
 
+> **Quy ước tên:** `v3.0.0` là nhánh/tag `v3.0.0` của 7 repo v4 trong `D:	emp74` (nền để Doji lên). **Không phải** `v3.5` hay `v35`: đó là phiên bản code của Doji (nhánh `deploy/doji`, repo `ngo-backend`, `ngo-frontend`).
+
 > Quy tắc: khi Doji và `v3.0.0` trùng chức năng mà khác nhau, **lấy `v3.0.0`**. Doji chuyển đổi dữ liệu, cấu hình và client cho khớp. Không giữ hành vi cũ của Doji sau cờ, trừ khi Doji yêu cầu.
 > Nguồn: `BAO-CAO-RA-SOAT-DOJI.md` mục 2 và `BAO-CAO-GIAI-CONFLICT-DOJI.md` (101 điểm). Do AI đọc code, **chưa người duyệt, chưa chạy thật**. Cột "Xác nhận" ghi cái cần Doji hoặc dev kiểm.
 
