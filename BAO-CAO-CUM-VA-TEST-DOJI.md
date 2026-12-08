@@ -321,7 +321,7 @@ Mỗi cụm: các chức năng khác có thể bị ảnh hưởng khi cụm nà
 | FE RFA-B:U07 | conflict | FA Control Sheet sang `13.rfa-control` | `FaControlSheet`, quyền `ViewAllFAReport`/`ViewFAReport`, route báo cáo FA. |
 | FE RFA-B:U09 | tương thích | Giao diện panel bộ lọc báo cáo | Mọi `*FilterForm` báo cáo (hiển thị trên di động, rộng 1/3 màn). |
 | FE RFA-B:U10 | conflict | Dashboard RFA | Trang chủ `/rfa`, `countSidebarService.getCountDashboard`, `ENABLE_COUNT_WAITING_CANCELLATION`, thẻ pháp chế `LEGAL_RFC_DASHBOARD`. Phải đặt `DASHBOARD_RFA_VERSION=v1` nếu Doji muốn giữ giao diện cũ (v3.0.0 không còn đọc `OLD_DASHBOARD_RFA`). |
-| FE Settings/Admin:U-03 | conflict | Org - Import Excel đơn vị | Endpoint `/departments/import-excel` và `import-excel-from-tt-tvtl` (BE v3 vẫn còn). |
+| FE Settings/Admin:U-03 | conflict | Org - Import Excel đơn vị | Endpoint `/departments/import-excel` và `import-excel-from-tt-tvtl` (BE v3.0.0 vẫn còn). |
 | FE Settings/Admin:U-15 | tương thích | Loại yêu cầu - tài liệu mẫu và mẫu xuất | `DocumentTemplateList`, `ExportTemplateList`. |
 
 ### 2.18. Job nền
@@ -369,7 +369,7 @@ Quy ước sinh ca test:
 | Mã ca | Mục | Loại | Ca test | Ưu tiên |
 |---|---|---|---|---|
 | C18-001 | BE Core:N50 | Cờ tắt | Hạ tầng module bật theo env, `getEnv`/`ENV_USE_DASH`, Cosmos OIDC: tắt (Module nạp theo env: Redis (`REDIS_URL`), Elasticsearch, MinIO, Azure Blob/File, `JwtModule` thứ hai khi có…). Hành vi giống Doji hiện tại. | P2 |
-| C18-002 | BE Core:N50 | Cờ bật | Hạ tầng module bật theo env, `getEnv`/`ENV_USE_DASH`, Cosmos OIDC: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Không bắt buộc đổi nếu không đặt env mới; phải rà danh sách env v3 khi dựng môi trường Doji vì thiếu env làm… | P2 |
+| C18-002 | BE Core:N50 | Cờ bật | Hạ tầng module bật theo env, `getEnv`/`ENV_USE_DASH`, Cosmos OIDC: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Không bắt buộc đổi nếu không đặt env mới; phải rà danh sách env v3.0.0 khi dựng môi trường Doji vì thiếu env làm… | P2 |
 | C18-003 | BE RFA:U34 | Hồi quy | Bootstrap `apps/api` / `app.module` với config Doji: Không bật OIDC thì như cũ. Cần kiểm biến môi trường khi triển khai. | P2 |
 | C18-004 | FE Core:N06 | Hồi quy | Bootstrap tách mount.tsx, reload khi ChunkLoadError, thứ tự provider: Đổi luồng khởi động; `VITE_BACKEND_API_RFA` và `VITE_BACKEND_API_CORE` bắt buộc (Joi), env Doji chỉ có `VITE_BACKEND_API` sẽ lỗi build. | P1 |
 | C18-005 | FE Core:N38 | Cờ tắt | Env/cờ runtime FE mới: tắt (`REQUEST_TIMEOUT` mặc định 300000. `IS_LOGIN_POPUP` và `ENABLE_SOCKET_IO` chỉ khai báo trong config.ts, không…). Hành vi giống Doji hiện tại. | P2 |
@@ -481,7 +481,7 @@ Quy ước sinh ca test:
 | C15-064 | FE Settings/Admin:N-28 | Hồi quy | User: xem quyền trong hệ thống (modal): Đổi giao diện, đổi API; không còn chọn role trực tiếp (xem R-10). | P1 |
 | C15-065 | FE Settings/Admin:N-30 | Hồi quy | User: thẻ Phòng ban kiêm nhiệm / thông tin phòng ban: Đổi giao diện; cấu trúc dữ liệu kiêm nhiệm cần đối chiếu với `departmentInfo`/`other*` của Doji. | P1 |
 | C15-066 | FE Settings/Admin:N-32 | Hồi quy | Role: field "Đơn vị được xem dữ liệu": Thêm quyền mới (4 quyền xem báo cáo, role Doji phải được cấp nếu dùng), đổi giao diện, đổi logic lọc dữ liệu báo cáo ở BE rfa. | P1 |
-| C15-067 | FE Settings/Admin:U-01 | Hồi quy conflict | Với config Doji, kiểm Cơ cấu tổ chức - màn chính: Doji hiện làm "Cây và panel tại `/rfa/settings/org-chart`, cổng `ManageOrganizationStructure` (RFA.tsx dòng 203).", nền làm "Viết lại ở `frontend-admin` `/admin/org-chart`, cổng sysadmin hoặc `ManageOrganizationStructure`; RFA.tsx v3 không còn…". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
+| C15-067 | FE Settings/Admin:U-01 | Hồi quy conflict | Với config Doji, kiểm Cơ cấu tổ chức - màn chính: Doji hiện làm "Cây và panel tại `/rfa/settings/org-chart`, cổng `ManageOrganizationStructure` (RFA.tsx dòng 203).", nền làm "Viết lại ở `frontend-admin` `/admin/org-chart`, cổng sysadmin hoặc `ManageOrganizationStructure`; RFA.tsx v3.0.0 không còn…". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
 | C15-068 | FE Settings/Admin:U-01 | Hồi quy chéo | Test lại: Menu RFA Sidebar (ADMIN_URLS.ORG_CHART), DepartmentPicker/PeoplePicker, `getAllSubDepartment`, ListingConfig theo pathName. | P1 |
 | C15-069 | FE Settings/Admin:U-08 | Hồi quy conflict | Với config Doji, kiểm Mẫu văn bản: Doji hiện làm "`paginate`, `PublishingStatus`, chọn pnl, xóa mềm chỉ khi DRAFT.", nền làm "`getData`, dừng/chuyển hoạt động, xóa vĩnh viễn; chi tiết vẫn gán `status = DRAFT`.". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
 | C15-070 | FE Settings/Admin:U-08 | Hồi quy chéo | Test lại: `RFA_PROPOSAL_TEMPLATES`, tab tài liệu mẫu trong loại yêu cầu, RFADetail chọn mẫu. | P1 |
@@ -705,7 +705,7 @@ Quy ước sinh ca test:
 | C06-022 | FE Core:U02 | Hồi quy conflict | Với config Doji, kiểm Realtime thông báo: Doji hiện làm "Socket.IO tới `BACKEND_API/websocket` khi AppSetting `ENABLE_WEB_SOCKET`, `onMessage` đặt `reloadNoti` ở…", nền làm "`useRealtimeSocket` bật bởi AppSetting `ENABLED_REALTIME_SOCKET`, lấy `core/realtime-socket/connection` (Web PubSub…". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
 | C06-023 | FE Core:U02 | Hồi quy chéo | Test lại: Chuông thông báo (`notification-data-context`), RFA `Sidebar.tsx` (reload list), `RFAList.tsx`, `PreparedDataProvider`. | P1 |
 | C06-024 | FE Core:U03 | Hồi quy | Notification FE với config Doji: `NotificationCard`, `notification-data-context` (core và rfa), badge chuông. | P2 |
-| C06-025 | FE Core:U04 | Hồi quy conflict | Với config Doji, kiểm NotificationLimitsModal: Doji hiện làm "Có checkbox `disableSendEmail` (#90732), field lưu vào user.", nền làm "Không còn checkbox và field; BE v3 không có `disableSendEmail` (grep rỗng ở backend-core/entity/rfa).". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
+| C06-025 | FE Core:U04 | Hồi quy conflict | Với config Doji, kiểm NotificationLimitsModal: Doji hiện làm "Có checkbox `disableSendEmail` (#90732), field lưu vào user.", nền làm "Không còn checkbox và field; BE v3.0.0 không có `disableSendEmail` (grep rỗng ở backend-core/entity/rfa).". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
 | C06-026 | FE Core:U04 | Hồi quy chéo | Test lại: Màn cấu hình giới hạn thông báo, gửi email thông báo theo user, `UserEntity`. | P1 |
 | C06-027 | FE Core:R09 | Xác nhận phần bị mất | Tắt email thông báo của user + trạng thái đồng bộ: Doji không còn phụ thuộc. Mất: Tùy chọn user tắt email thông báo và dữ liệu đã lưu. | P2 |
 | C06-028 | FE Core:R17 | Xác nhận phần bị mất | Realtime cũ qua socket.io trong HeaderProvider: Doji không còn phụ thuộc. Mất: Khóa cấu hình cũ và cơ chế `reloadNoti`. | P2 |
@@ -746,13 +746,13 @@ Quy ước sinh ca test:
 | C14-026 | FE Settings/Admin:N-47 | Hồi quy | E-Form: dừng/chuyển hoạt động/xóa vĩnh viễn: Đổi luồng nghiệp vụ, đổi API. | P1 |
 | C14-027 | FE Settings/Admin:N-49 | Hồi quy | E-Form: nhân bản: Đổi giao diện. | P1 |
 | C14-028 | FE Settings/Admin:N-50 | Cờ tắt | E-Form field: làm tròn, numeralTemplate, departmentCodeInclude: tắt (Thuộc tính tùy chọn trên từng field, không đặt thì không áp dụng. `departmentCodeInclude` xử lý trong…). Hành vi giống Doji hiện tại. | P2 |
-| C14-029 | FE Settings/Admin:N-50 | Cờ bật | E-Form field: làm tròn, numeralTemplate, departmentCodeInclude: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Cần frontend-core v3 để form tờ trình render đúng. | P2 |
+| C14-029 | FE Settings/Admin:N-50 | Cờ bật | E-Form field: làm tròn, numeralTemplate, departmentCodeInclude: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Cần frontend-core v3.0.0 để form tờ trình render đúng. | P2 |
 | C14-030 | FE Settings/Admin:N-51 | Cờ tắt | E-Form field ngày: chặn trước/sau, DATETIMEORIGIN: tắt (`daysBeforeBlock`, `daysAfterBlock` tùy chọn trên từng field; kiểu `DATETIMEORIGIN` mới (Doji không có).). Hành vi giống Doji hiện tại. | P2 |
-| C14-031 | FE Settings/Admin:N-51 | Cờ bật | E-Form field ngày: chặn trước/sau, DATETIMEORIGIN: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Cần frontend-core và backend-core-lib v3 cho form-generator; không dùng thì không ảnh hưởng. | P2 |
+| C14-031 | FE Settings/Admin:N-51 | Cờ bật | E-Form field ngày: chặn trước/sau, DATETIMEORIGIN: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Cần frontend-core và backend-core-lib v3.0.0 cho form-generator; không dùng thì không ảnh hưởng. | P2 |
 | C14-032 | FE Settings/Admin:N-52 | Hồi quy | E-Form: kiểm tên trường tĩnh trùng, bắt buộc phân vùng: Đổi luồng lưu e-form (chặn lưu khi trùng). | P1 |
 | C14-033 | FE Settings/Admin:U-02 | Hồi quy conflict | Với config Doji, kiểm Org - form thông tin đơn vị: Doji hiện làm "Chỉ cập nhật qua `update-key-fields-of-department`, quyền `ManageDepartmentInformation`.", nền làm "Tạo và sửa qua `add/update-department-detail`, quyền `ManageOrganizationStructure`, mã tự sinh.". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
 | C14-034 | FE Settings/Admin:U-02 | Hồi quy chéo | Test lại: Chọn trưởng đơn vị/người phụ trách trong workflow (headOfDepartment), cây phòng ban. | P1 |
-| C14-035 | FE Settings/Admin:U-13 | Hồi quy conflict | Với config Doji, kiểm Loại yêu cầu - danh sách/lọc/sắp xếp: Doji hiện làm "Lọc "Trạng thái xuất bản" và Tổ chức; RFADetail loại bỏ loại yêu cầu `CLOSED` khỏi dropdown tạo tờ trình.", nền làm "Lọc "Tình trạng hoạt động" và từ khóa, bỏ pnl; v3 không còn lọc `CLOSED` khi tạo.". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
+| C14-035 | FE Settings/Admin:U-13 | Hồi quy conflict | Với config Doji, kiểm Loại yêu cầu - danh sách/lọc/sắp xếp: Doji hiện làm "Lọc "Trạng thái xuất bản" và Tổ chức; RFADetail loại bỏ loại yêu cầu `CLOSED` khỏi dropdown tạo tờ trình.", nền làm "Lọc "Tình trạng hoạt động" và từ khóa, bỏ pnl; v3.0.0 không còn lọc `CLOSED` khi tạo.". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
 | C14-036 | FE Settings/Admin:U-13 | Hồi quy chéo | Test lại: RFADetail dropdown loại yêu cầu, `ReoderRequestTypeListModal`, xuất Excel loại yêu cầu. | P1 |
 | C14-037 | FE Settings/Admin:U-16 | Hồi quy | Nhóm yêu cầu - sắp xếp thứ tự với config Doji: Danh sách nhóm yêu cầu và dropdown tạo tờ trình. | P2 |
 | C14-038 | FE Settings/Admin:U-17 | Hồi quy | Loại yêu cầu - danh sách E-Form con với config Doji: `EFormList`, `ReorderDetailPart`, chọn e-form khi tạo tờ trình. | P2 |
@@ -807,7 +807,7 @@ Quy ước sinh ca test:
 | C04-002 | BE Core:U30 | Hồi quy chéo | Test lại: Mọi màn đọc ghi User, Department, Group, Notification, ký số, mục liên quan, cài đặt. | P1 |
 | C04-003 | BE Core:R11 | Xác nhận phần bị mất | Nhãn thông báo và email "thu hồi": Doji không còn phụ thuộc. Mất: Bản ghi thông báo và mẫu mail cũ dùng mã `HAS_RECALL_TASK`, `TASK_RECALL` mất nhãn hiển thị và không khớp template. | P2 |
 | C04-004 | BE RFA:N1 | Cờ tắt | Button Policy phía BE (28 policy): tắt (Route `GET /requests/detail/button/:id` luôn có. AppSetting `LIST_BUTTON_ENABLE` (rỗng = hiện mọi nút hợp…). Hành vi giống Doji hiện tại. | P2 |
-| C04-005 | BE RFA:N1 | Cờ bật | Button Policy phía BE (28 policy): bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Đổi route/API và đổi giao diện: FE v3 lấy nút từ BE, FE Doji cũ tự tính nên không dùng route này. Phải seed… | P2 |
+| C04-005 | BE RFA:N1 | Cờ bật | Button Policy phía BE (28 policy): bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Đổi route/API và đổi giao diện: FE v3.0.0 lấy nút từ BE, FE Doji cũ tự tính nên không dùng route này. Phải seed… | P2 |
 | C04-006 | BE RFA:N7 | Hồi quy | API chi tiết quy trình / tiện ích phiếu: Chỉ thêm route; không ảnh hưởng luồng Doji hiện tại. `check-status` không kiểm quyền. | P1 |
 | C04-007 | BE RFA:N10 | Cờ tắt | Chia sẻ tự động theo nhóm người trình / theo bước: tắt (Cấu hình ở RequestType: `userGroupRequester` + `userGroupNeedShareWithRequester`,…). Hành vi giống Doji hiện tại. | P2 |
 | C04-008 | BE RFA:N10 | Cờ bật | Chia sẻ tự động theo nhóm người trình / theo bước: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Không áp dụng (bật tắt được). Hành vi Doji (`autoShareRequestWith` share thẳng) được giữ khi không cấu hình. | P2 |
@@ -1067,7 +1067,7 @@ Quy ước sinh ca test:
 |---|---|---|---|---|
 | C12-001 | BE RFA:N22 | Hồi quy | Hand-over-history: Thêm entity/collection mới; thêm route. Gắn với U18 (bàn giao viết lại). | P1 |
 | C12-002 | BE RFA:N42 | Cờ tắt | Tab Todo ủy quyền theo bàn giao: tắt (Chỉ áp dụng khi FE gửi `filterValues.handoverFromUserId` hoặc `onlyFromPrincipalApprover` (validation…). Hành vi giống Doji hiện tại. | P2 |
-| C12-003 | BE RFA:N42 | Cờ bật | Tab Todo ủy quyền theo bàn giao: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Không áp dụng. Cần FE v3 mới gửi tham số. | P2 |
+| C12-003 | BE RFA:N42 | Cờ bật | Tab Todo ủy quyền theo bàn giao: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Không áp dụng. Cần FE v3.0.0 mới gửi tham số. | P2 |
 | C12-004 | BE RFA:U18 | Hồi quy conflict | Với config Doji, kiểm Bàn giao công việc: Doji hiện làm "Entity `from`/`to` là `PrincipalEntity`, có `title`; controller 6 route.", nền làm "Viết lại: `from` là `UserEntity`, bỏ `title`/`to`, `reason` bắt buộc; 11 route mới; quyền `CanAccessHandOver`; có…". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
 | C12-005 | BE RFA:U18 | Hồi quy chéo | Test lại: Dữ liệu `hand-over` cũ (from là principal) cần migrate; `reason` bắt buộc làm bản ghi cũ không hợp lệ. Test màn bàn giao, `change-approver`, todo ủy quyền (N42), ủy quyền (U20). | P1 |
 | C12-006 | BE RFA:U20 | Hồi quy | Ủy quyền phê duyệt với config Doji: Test ủy quyền phê duyệt, tìm việc ủy quyền. | P2 |
@@ -1083,7 +1083,7 @@ Quy ước sinh ca test:
 | C12-016 | FE RFA-B:R24 | Xác nhận phần bị mất | Trường `title`, `to` trên model bàn giao: Doji không còn phụ thuộc. Mất: Tiêu đề và người nhận bàn giao không còn trên model FE. | P2 |
 | C12-017 | FE Settings/Admin:U-22 | Hồi quy conflict | Với config Doji, kiểm Bàn giao công việc (Handover): Doji hiện làm "`HandoverModal` tạo bản ghi from-to; entity `hand-over` có `from`, `to`, `title`, `reason`.", nền làm "4 tab, bàn giao tờ trình/quy trình/nhóm/role; entity `hand-over` chỉ còn `from`, `reason`, `to` chuyển sang…". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
 | C12-018 | FE Settings/Admin:U-22 | Hồi quy chéo | Test lại: `hand-over.controller` (15 endpoint), `change-approver`, `WorkflowActionModal` người thay thế, delegation. | P1 |
-| C12-019 | FE Settings/Admin:R-19 | Xác nhận phần bị mất | Bàn giao: modal tạo nhanh from-to: Doji không còn phụ thuộc. Mất: Luồng tạo nhanh cặp from-to và dữ liệu `to` trên bản ghi `hand-over` cũ (v3 không còn field `to` ở entity). | P2 |
+| C12-019 | FE Settings/Admin:R-19 | Xác nhận phần bị mất | Bàn giao: modal tạo nhanh from-to: Doji không còn phụ thuộc. Mất: Luồng tạo nhanh cặp from-to và dữ liệu `to` trên bản ghi `hand-over` cũ (v3.0.0 không còn field `to` ở entity). | P2 |
 
 ### 3.14. Đặt xe
 
@@ -1137,7 +1137,7 @@ Quy ước sinh ca test:
 | C11-012 | FE RFA-B:U28 | Hồi quy chéo | Test lại: `ReportProcessingStatus`, `ReportEvaluation`, `ReportMeeting`, API `getReportMeetingProcessingStatus` (tham số `requesters` cần BE v3.0.0). Dữ liệu cũ của Doji chỉ có trong `additional` thì báo cáo… | P1 |
 | C11-013 | FE RFA-B:U29 | Hồi quy | Họp lặp với config Doji: `MeetingRepeatModal`, `MeetingTimeRange`, form đặt phòng. | P2 |
 | C11-014 | FE Settings/Admin:N-56 | Cờ tắt | Cổng quyền menu Dataroom = ManageDataRoom: tắt (Menu: `(isSystemAdmin hoặc ManageDataRoom) và không bật DISABLE_DATAROOM_IN_SIDEBAR_SETTING` (cờ này Doji đã…). Hành vi giống Doji hiện tại. | P2 |
-| C11-015 | FE Settings/Admin:N-56 | Cờ bật | Cổng quyền menu Dataroom = ManageDataRoom: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Đổi quyền: Doji chỉ cho sysadmin, v3 mở cho role có `ManageDataRoom`. | P2 |
+| C11-015 | FE Settings/Admin:N-56 | Cờ bật | Cổng quyền menu Dataroom = ManageDataRoom: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Đổi quyền: Doji chỉ cho sysadmin, v3.0.0 mở cho role có `ManageDataRoom`. | P2 |
 
 ### 3.16. Mượn trả tài liệu, DMS/ECM và tích hợp ngoài
 
@@ -1255,7 +1255,7 @@ Quy ước sinh ca test:
 | C09-070 | FE Settings/Admin:N-46 | Cờ tắt | Nhóm yêu cầu: dừng/chuyển hoạt động/xóa vĩnh viễn, xuất Excel, giới hạn ảnh: tắt (Phần hành động luôn có (`checkCanDeleteRequestCategories`, `deactiveRequestCategory`); giới hạn ảnh qua…). Hành vi giống Doji hiện tại. | P2 |
 | C09-071 | FE Settings/Admin:N-46 | Cờ bật | Nhóm yêu cầu: dừng/chuyển hoạt động/xóa vĩnh viễn, xuất Excel, giới hạn ảnh: bật. Tính năng mới chạy đúng, không ảnh hưởng chức năng khác. Đổi luồng nghiệp vụ (xóa nhóm kéo theo xóa loại yêu cầu), đổi API, bỏ `pnl`. | P2 |
 | C09-072 | FE Settings/Admin:U-03 | Hồi quy conflict | Với config Doji, kiểm Org - Import Excel đơn vị: Doji hiện làm "`OrgChartImportExcel` 1 bước, mẫu cũ.", nền làm "`ImportExcelDepartmentModal` 2 bước (`validateImportDepartment`), cần `INDEX_ROW_NEED_IMPORT_DEPARTMENT`, mẫu từ…". Kết quả đúng theo SRS sau khi chốt cách xử lý. | P1 |
-| C09-073 | FE Settings/Admin:U-03 | Hồi quy chéo | Test lại: Endpoint `/departments/import-excel` và `import-excel-from-tt-tvtl` (BE v3 vẫn còn). | P1 |
+| C09-073 | FE Settings/Admin:U-03 | Hồi quy chéo | Test lại: Endpoint `/departments/import-excel` và `import-excel-from-tt-tvtl` (BE v3.0.0 vẫn còn). | P1 |
 | C09-074 | FE Settings/Admin:U-15 | Hồi quy | Loại yêu cầu - tài liệu mẫu và mẫu xuất với config Doji: `DocumentTemplateList`, `ExportTemplateList`. | P2 |
 | C09-075 | FE Settings/Admin:R-06 | Xác nhận phần bị mất | Import Excel xóa người dùng khỏi nhóm: Doji không còn phụ thuộc. Mất: Nút/UI import xóa hàng loạt user khỏi nhóm (API vẫn còn). | P2 |
 | C09-076 | FE Settings/Admin:R-21 | Xác nhận phần bị mất | Org: xuất Excel mẫu nhập phòng ban, cờ `IS_SHOW_IMPORT_EXCEL`: Doji không còn phụ thuộc. Mất: Nút xuất mẫu và cờ `IS_SHOW_IMPORT_EXCEL`. | P2 |
