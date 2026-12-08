@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | 1 | Tài xế của xe | `CarEntity.driver` dạng chuỗi (kèm tel, email xe) sang bản ghi `DriverEntity`. Xe không có driver sẽ lỗi null khi backend gọi `car.driver.email` | be-rfa U17, fe-rfa-b U21 | Doji có xe nào đang lưu tài xế dạng chuỗi không, có dùng `CarEntity.email` không |
 | 2 | Bàn giao công việc | `hand-over` cũ (có `to`, `title`) sang `hand-over` mới cộng `hand-over-history`. `from` đổi sang `UserEntity`, `reason` bắt buộc (gán mặc định cho bản cũ) | be-rfa U18, fe-rfa-b U47, fe-settings U-22 | Doji có đang dùng bàn giao và có bản đang hiệu lực không |
-| 3 | Chữ ký cá nhân | `user.signatures` (SharePoint) sang `DigiSignAccountEntity` | fe-rfa-b U20 | Mọi user ký đã có tài khoản ký số chưa |
+| 3 | Chữ ký cá nhân | **Không cần chuyển**: dev xác nhận Doji không dùng ký số | fe-rfa-b U20 | Đã chốt (dev) |
 | 4 | Tệp đính kèm | Tệp ở SharePoint sang file service của v3 (`TYPE_UPLOAD` theo từng app) | fe-rfa-a U07, fe-core U13 | Tệp Doji hiện nằm SharePoint hay Backend |
 | 5 | Cấu hình thông báo chung của quy trình | `allowNotifyPeopleOrGroup`, `withPeopleOrGroup`, `approversOfFollowingSteps` sang 3 bộ khóa theo sự kiện (Approved, Rejected, Return); v3 bỏ hẳn `allowNotifyPeopleOrGroup`. FE v3 lưu có giữ khóa cũ nên không mất khi lưu, nhưng backend v3 không đọc nữa | fe-rfa-b U38, fe-settings U-12 | Doji đã cấu hình ở workflow nào, gửi ở sự kiện nào |
 | 6 | Mẫu email thu hồi | Mã `TASK_RECALL` sang `TASK_REVOKE` | fe-settings U-11 | Doji có mẫu email thu hồi tùy biến không |
@@ -25,7 +25,7 @@
 
 | # | Việc | Nguồn |
 |---|---|---|
-| 1 | Role Doji gán trực tiếp cho user sang gán qua nhóm tự sinh của v3 | fe-settings U-05 |
+| 1 | Role Doji gán trực tiếp cho user: dev chốt dùng luôn bản mới của v3 (gán qua nhóm tự sinh), cần gán lại role cho user hiện có | fe-settings U-05 |
 | 2 | `ManageHandOver` v3 vẫn dùng nên không cần map; gán `AccessAdminPage` cho role đang quản trị Org, User, Group; xử lý quyền mới `ManageOnLeave` | fe-settings U-23 |
 | 3 | Người chỉ có `ManageDepartmentInformation` nhưng không có `ManageOrganizationStructure` cần gán thêm quyền | fe-settings U-02 |
 | 4 | Nút Hủy: `runningCancel` làm người duyệt và admin mất nút Hủy. Nút "Phê duyệt lại" sang quyền bước `runningRevokeCurrentTaskMode` | rà soát mục 2.8 |
