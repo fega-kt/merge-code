@@ -30,8 +30,8 @@ Mỗi khách đang chạy một branch riêng. Cần đưa về **một codebase
 
 ### Bước 1. Chốt nền và kiểm kê khách (T2)
 - Lập bảng khách × repo × branch.
-- **Nền đã chốt: branch `v3.0.0`** (không dùng `v2.0.16` nữa). Kiểm tra branch này có ở đủ các repo cần thiết không, gắn tag mốc.
-- Mọi so sánh khách với nền làm lại theo `v3.0.0`. Các số liệu phân tích cũ đo với `v2.0.16` không còn dùng được.
+- **Nền đã chốt: branch `v3.0.1`** (không dùng `v2.0.16` nữa). Kiểm tra branch này có ở đủ các repo cần thiết không, gắn tag mốc.
+- Mọi so sánh khách với nền làm lại theo `v3.0.1`. Các số liệu phân tích cũ đo với `v2.0.16` không còn dùng được.
 - Gắn tag, build xanh gốc.
 - Lấy đầu vào: config prod từng khách, SRS mới nhất, người quyết từng vùng.
 - **Đầu ra:** bảng khách × branch, nền đã có tag.

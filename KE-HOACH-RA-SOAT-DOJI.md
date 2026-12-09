@@ -1,4 +1,4 @@
-# Kế hoạch rà soát Doji (`deploy/doji`) và bản mới (`v3.0.0`)
+# Kế hoạch rà soát Doji (`deploy/doji`) và bản mới (`v3.0.1`)
 
 > Phạm vi: chỉ làm phần rà soát và liệt kê. **Chưa gồm việc giải conflict** (chọn cách xử lý từng điểm).
 > Nhân lực: 1 người + AI. Số ngày là ước lượng thô, chưa đo.
@@ -16,9 +16,9 @@
 ## 2. Các bước
 
 ### B1. Chuẩn bị (1 ngày)
-- Chốt hai phía so sánh: Doji = `deploy/doji`, bản mới = `v3.0.0`.
+- Chốt hai phía so sánh: Doji = `deploy/doji`, bản mới = `v3.0.1`.
 - Lấy config prod của Doji để biết tính năng nào Doji đang bật hay tắt.
-- Đo lại bảng 611 mục với `v3.0.0`, vì số cũ (`FEATURES-V35-VS-V4.md`) đo với `v2.0.16`.
+- Đo lại bảng 611 mục với `v3.0.1`, vì số cũ (`FEATURES-V35-VS-V4.md`) đo với `v2.0.16`.
 - Gom các mục thành khoảng 20 nhóm tính năng (luồng duyệt, phiếu RFA, ký số, đặt xe...), làm theo nhóm.
 - Lọc trước các thay đổi chỉ là định dạng lại code (`prettier`), khoảng một phần ba thay đổi backend.
 
@@ -33,7 +33,7 @@ Mỗi conflict một dòng trong bảng:
 | Tính năng, nhóm | Tên và nhóm |
 | Vị trí code | File:dòng ở cả hai phía |
 | Doji xử lý | Mô tả logic hiện tại của Doji |
-| Bản mới xử lý | Mô tả logic của `v3.0.0` |
+| Bản mới xử lý | Mô tả logic của `v3.0.1` |
 | Khác ở đâu | Logic, quyền, dữ liệu, giao diện |
 | Mức rủi ro | Cao / trung bình / thấp |
 | Ghi chú | Điểm chưa rõ, câu hỏi cho PM Doji |

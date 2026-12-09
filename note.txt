@@ -43,3 +43,20 @@ merge xong thì test bằng e2e
 - merge: test ai từ ai devery
 - check config và migrate data gì hay k
 
+
+
+
+doji:
+	ngo-frontend:https://ado.sharepoint.vn/Projects/FX_NGO-Devs-v2/_git/ngo-backend?version=GBdeploy%2Fdoji
+    ngo-backend:https://ado.sharepoint.vn/Projects/FX_NGO-Devs-v2/_git/ngo-frontend?path=%2F&version=GBdeploy%2Fdoji&_a=contents
+	
+v4:
+    frontend-core:https://ado.sharepoint.vn/Projects/2024-FAN-EofficeV4/_git/frontend-core?path=%2F&version=GBv3.0.1&_a=contents
+    frontend-admin:https://ado.sharepoint.vn/Projects/2024-FAN-EofficeV4/_git/frontend-admin?path=%2F&version=GBv3.0.1&_a=contents
+    frontend-rfa:https://ado.sharepoint.vn/Projects/2024-FAN-EofficeV4/_git/frontend-rfa?path=%2F&version=GBv3.0.1&_a=contents
+    backend-core-entity:https://ado.sharepoint.vn/Projects/2024-FAN-EofficeV4/_git/backend-core-entity?path=%2F&version=GBv3.0.1&_a=contents
+    backend-core-lib:https://ado.sharepoint.vn/Projects/2024-FAN-EofficeV4/_git/backend-core-lib?path=%2F&version=GBv3.0.1&_a=contents
+    backend-core:https://ado.sharepoint.vn/Projects/2024-FAN-EofficeV4/_git/backend-core?path=%2F&version=GBv3.0.1&_a=contents
+    backend-rfa:https://ado.sharepoint.vn/Projects/2024-FAN-EofficeV4/_git/backend-rfa?path=%2F&version=GBv3.0.1&_a=contents
+		
+netcore - xài chung: https://ado.sharepoint.vn/Projects/FX_NGO-Devs-v2/_git/ngo-backend-dotnet?path=%2F&version=GBmain&_a=contents

@@ -1,6 +1,6 @@
 # Báo cáo diff chức năng v3 vs v4 — lát backend RFA
 
-> Phạm vi: `ngo-backend/libs/rfa` (v3, branch deploy/doji) so với `backend-rfa/libs/rfa` + `backend-core-entity/libs/02.rfa` (v4, branch v3.0.0). Chỉ backend RFA, chưa gồm frontend và các lib khác.
+> Phạm vi: `ngo-backend/libs/rfa` (v3, branch deploy/doji) so với `backend-rfa/libs/rfa` + `backend-core-entity/libs/02.rfa` (v4, branch v3.0.1). Chỉ backend RFA, chưa gồm frontend và các lib khác.
 > Cách làm: tree-sitter tách từng hàm, so thân hàm sau khi bỏ comment và khoảng trắng, rồi AI phân loại 311 hàm đã đổi. **Phân loại do AI làm, chưa có người duyệt.**
 
 ## 1. Tổng quan

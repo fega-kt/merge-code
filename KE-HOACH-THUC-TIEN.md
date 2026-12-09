@@ -2,8 +2,8 @@
 
 > Viết theo đúng 8 dòng của `plan.text`. Nhân lực: 1 người + AI. Mốc đã biết: 11/12/2026 (hôm nay 07/12).
 > Kế hoạch để duyệt, chưa chạy gì trên repo. Số liệu cũ lấy từ các `BAO-CAO-*` và `PLAN-*` có sẵn, chưa đo lại.
-> **Đã chốt:** nền là branch `v3.0.0` (các repo v4). Doji (`deploy/doji`, v35) là khách đầu tiên. Đích là một bản chạy chung, khách chỉ khác ở cấu hình.
-> Lưu ý: nhiều số liệu cũ (`FEATURES-V35-VS-V4.md`, `PLAN-DOJI-UPGRADE.md`) đo với `v2.0.16`. Chỉ các báo cáo `BAO-CAO-*-V3-V4` đo với `v3.0.0`. Số `v2.0.16` phải đo lại trước khi dùng.
+> **Đã chốt:** nền là branch `v3.0.1` (các repo v4). Doji (`deploy/doji`, v35) là khách đầu tiên. Đích là một bản chạy chung, khách chỉ khác ở cấu hình.
+> Lưu ý: nhiều số liệu cũ (`FEATURES-V35-VS-V4.md`, `PLAN-DOJI-UPGRADE.md`) đo với `v2.0.16`. Chỉ các báo cáo `BAO-CAO-*-V3-V4` đo với `v3.0.1`. Số `v2.0.16` phải đo lại trước khi dùng.
 
 ## 0. Nguyên tắc
 
@@ -31,7 +31,7 @@
 ## 2. Chi tiết từng giai đoạn
 
 ### GĐ1. Chốt nền và SRS (T2 07/12)
-- Fetch lại các repo, xác nhận branch nền (hiện `v3.0.0`) có ở đủ 7 repo v4. Gắn tag mốc, build xanh gốc.
+- Fetch lại các repo, xác nhận branch nền (hiện `v3.0.1`) có ở đủ 7 repo v4. Gắn tag mốc, build xanh gốc.
 - Lấy SRS mới nhất, kiểm khớp phiên bản nền. Đóng băng, đánh ID từng yêu cầu để truy vết.
 - Xin ngay (đây là chỗ hay nghẽn): config prod từng khách, quyền AI-delivery, SIT và bản sao DB, người quyết cho từng khách.
 - **Xong khi:** bảng khách × repo × branch, nền có tag, SRS có ID.
@@ -117,29 +117,29 @@ Trên **bản sao DB** của từng khách, tuyệt đối không chạy lên DB
 - Khách ít rủi ro chuyển trước, có kế hoạch lùi cho từng khách. Branch cũ giữ chỉ đọc 1–2 release.
 - Sau cùng: gom cờ tạm, xóa code thừa đã đối chiếu (từ GĐ2), xóa API cũ đã thay.
 
-## 2A. Kế hoạch merge Doji lên `v3.0.0` (khách đầu tiên)
+## 2A. Kế hoạch merge Doji lên `v3.0.1` (khách đầu tiên)
 
-**Hướng làm:** không `git merge`. Doji (`ngo-backend`, `ngo-frontend`, nhánh `deploy/doji`) khác cấu trúc với 7 repo v4. Cách làm là **lấy `v3.0.0` làm gốc, đưa phần riêng của Doji vào**, bọc cờ khi cần. Không làm ngược lại (kéo v4 vào code Doji), vì như vậy mất nền sạch.
+**Hướng làm:** không `git merge`. Doji (`ngo-backend`, `ngo-frontend`, nhánh `deploy/doji`) khác cấu trúc với 7 repo v4. Cách làm là **lấy `v3.0.1` làm gốc, đưa phần riêng của Doji vào**, bọc cờ khi cần. Không làm ngược lại (kéo v4 vào code Doji), vì như vậy mất nền sạch.
 
 **Quy mô đã biết** (cần đo lại bằng dry-run ở T2–T3):
-- Backend RFA: 1.678 hàm Doji, 311 hàm đổi nội dung, 607 hàm chỉ có ở v3.0.0, 6 hàm bị bỏ, 13 hàm bị bớt hành vi (`BAO-CAO-DIFF-RFA-V3-V4.md`).
+- Backend RFA: 1.678 hàm Doji, 311 hàm đổi nội dung, 607 hàm chỉ có ở v3.0.1, 6 hàm bị bỏ, 13 hàm bị bớt hành vi (`BAO-CAO-DIFF-RFA-V3-V4.md`).
 - Toàn bộ kiểm kê: 611 mục = 286 mới / 109 bỏ / 216 cập nhật (`FEATURES-V35-VS-V4.md`, số này đo với `v2.0.16`, phải đo lại).
 - Nhóm nặng nhất: luồng duyệt (70 điểm rủi ro cao), phiếu RFA, cài đặt nghiệp vụ.
 - Phạm vi: chỉ app RFA và các lõi liên quan. Chưa gồm AM/TMS, DMS, TVTL, Intranet, Dataroom.
 
 | Bước | Việc | Thời gian | Đầu ra |
 |---|---|---|---|
-| D0 | Tạo branch `doji/v3.0.0` từ tag nền ở 7 repo. Lấy config prod Doji, bản sao DB, SRS Doji. Chốt PM Doji và người quyết | 1 ngày | Branch, config, người quyết |
+| D0 | Tạo branch `doji/v3.0.1` từ tag nền ở 7 repo. Lấy config prod Doji, bản sao DB, SRS Doji. Chốt PM Doji và người quyết | 1 ngày | Branch, config, người quyết |
 | D1 | Phân loại 611 mục vào `LEDGER` theo 3 case. Làm theo thứ tự rủi ro: luồng duyệt → phiếu RFA → cài đặt → còn lại. Soi trước 13 hàm bớt hành vi, 6 hàm bị bỏ, route `recall-workflow` mất | 3–4 ngày | Sổ đủ, điểm "chưa rõ" gửi PM Doji |
-| D2 | **Backend**, đúng thứ tự `entity → lib → core → rfa`. Mỗi điểm một commit, qua AI-delivery | 1.5 tuần | Backend Doji chạy trên nền `v3.0.0` |
+| D2 | **Backend**, đúng thứ tự `entity → lib → core → rfa`. Mỗi điểm một commit, qua AI-delivery | 1.5 tuần | Backend Doji chạy trên nền `v3.0.1` |
 | D3 | **Frontend** (`core` → `admin`, `rfa`). Phần lớn 611 mục nằm ở đây, chạy song song D2 khi API đã ổn | 1.5–2 tuần | FE Doji chạy trên nền |
 | D4 | Test: ghi request/response của Doji ở branch cũ làm chuẩn, test từ SRS, test cờ, E2E trên SIT | 1 tuần (một phần chạy cùng D2, D3) | Báo cáo test, mọi lệch có trong sổ |
 | D5 | Migrate và seed trên bản sao DB Doji (nhóm bắt buộc, nhóm seed, nhóm kiểm kê). Chạy hai lần, thử đường lùi | 3–4 ngày | Script migrate đã thử |
 | D6 | UAT với người dùng Doji, chạy thử cutover, kế hoạch lùi | 1 tuần | Go/no-go |
 
 **Cách xử lý từng case ở Doji:**
-- **Doji có, `v3.0.0` không (109 mục):** hỏi "khách khác có dùng không". Có thì gộp một implementation. Chỉ Doji dùng thì bọc cờ AppSetting `<MIỀN>_<TÍNH_NĂNG>_ENABLED` (không chứa tên khách), mặc định tắt. Chỉ chấp nhận bỏ khi PM Doji xác nhận bằng văn bản.
-- **`v3.0.0` có, Doji không (286 mục):** nhận. Chạy test với config Doji. Báo PM, tính năng nào đổi luồng cũ của Doji thì mặc định tắt.
+- **Doji có, `v3.0.1` không (109 mục):** hỏi "khách khác có dùng không". Có thì gộp một implementation. Chỉ Doji dùng thì bọc cờ AppSetting `<MIỀN>_<TÍNH_NĂNG>_ENABLED` (không chứa tên khách), mặc định tắt. Chỉ chấp nhận bỏ khi PM Doji xác nhận bằng văn bản.
+- **`v3.0.1` có, Doji không (286 mục):** nhận. Chạy test với config Doji. Báo PM, tính năng nào đổi luồng cũ của Doji thì mặc định tắt.
 - **Cả hai có, khác nhau (216 mục):** theo SRS nếu SRS rõ. Không rõ thì dừng và hỏi. Hai logic cùng hợp lệ thì thành cấu hình.
 
 **Rủi ro riêng của Doji:**
@@ -155,21 +155,21 @@ Trên **bản sao DB** của từng khách, tuyệt đối không chạy lên DB
 | Ngày | Việc | Có gì cuối ngày |
 |---|---|---|
 | T2 07/12 | GĐ1. Bắt đầu D0, D1 của Doji (mục 2A) | Nền có tag, SRS có ID, danh sách xin cấp đã gửi |
-| T3 08/12 | D1: phân loại 611 mục của Doji, dry-run backend. GĐ2 bắt đầu bằng bug đã biết. GĐ3 xin quyền và onboard | Số liệu lệch Doji đo lại với `v3.0.0` |
+| T3 08/12 | D1: phân loại 611 mục của Doji, dry-run backend. GĐ2 bắt đầu bằng bug đã biết. GĐ3 xin quyền và onboard | Số liệu lệch Doji đo lại với `v3.0.1` |
 | T4 09/12 | D1 xong, ma trận cờ Doji. Chạy dry-run sơ bộ các khách v4. GĐ3 chạy thử vòng BA → dev → test | Ma trận cờ bản nháp. **Kiểm ở đây AI-delivery có dùng được không** |
 | T5 10/12 | Lát dọc Doji: một luồng (tạo phiếu → trình → duyệt) đi hết GĐ4 → GĐ5 | Một luồng gộp và test xanh |
 | T6 11/12 | Tổng hợp, báo cáo, kế hoạch merge chi tiết cho khách còn lại | Báo cáo gửi sếp, ước lượng đã chỉnh theo số liệu |
 
 ## 3A. Hạn có hợp lý không
 
-**11/12 không hợp lý nếu hiểu là "Doji lên `v3.0.0` xong".** Chỉ Doji đã cần khoảng 5–6 tuần theo bảng ở mục 2A, trong khi còn 5 ngày. 11/12 hợp lý như **mốc M1** (xem dưới).
+**11/12 không hợp lý nếu hiểu là "Doji lên `v3.0.1` xong".** Chỉ Doji đã cần khoảng 5–6 tuần theo bảng ở mục 2A, trong khi còn 5 ngày. 11/12 hợp lý như **mốc M1** (xem dưới).
 
 Đề xuất chia mốc:
 
 | Mốc | Ngày đề xuất | Làm được gì | Điều kiện |
 |---|---|---|---|
-| **M1** | **11/12/2026** | Nền `v3.0.0` có tag. SRS có ID. Sổ lệch của Doji (D0, D1) đã phân loại. Ma trận cờ bản nháp. Một lát dọc (tạo phiếu → trình → duyệt) của Doji chạy qua AI-delivery và test xanh. Báo cáo ước lượng đã chỉnh bằng số đo thật | Config prod Doji và quyền AI-delivery có trước T3 |
-| **M2** | **08/01/2027** | Doji chạy trên nền `v3.0.0` ở SIT: backend và frontend xong (D2, D3), test từ SRS và test cờ xanh | M1 đạt. Không có thêm điểm "chưa rõ" lớn. Có tính nghỉ lễ 01/01 |
+| **M1** | **11/12/2026** | Nền `v3.0.1` có tag. SRS có ID. Sổ lệch của Doji (D0, D1) đã phân loại. Ma trận cờ bản nháp. Một lát dọc (tạo phiếu → trình → duyệt) của Doji chạy qua AI-delivery và test xanh. Báo cáo ước lượng đã chỉnh bằng số đo thật | Config prod Doji và quyền AI-delivery có trước T3 |
+| **M2** | **08/01/2027** | Doji chạy trên nền `v3.0.1` ở SIT: backend và frontend xong (D2, D3), test từ SRS và test cờ xanh | M1 đạt. Không có thêm điểm "chưa rõ" lớn. Có tính nghỉ lễ 01/01 |
 | **M3** | **22/01/2027** | Migrate đã thử trên bản sao DB, UAT Doji xong, có kế hoạch cutover và lùi, go/no-go | PM Doji và người dùng có mặt UAT. SIT và bản sao DB sẵn sàng |
 | **M4** | **tháng 2/2027** | Các khách v4 còn lại gộp vào nền, mỗi khách khoảng 1–2 tuần (tính lại sau M2, vì cờ và quy trình đã có) | Sau Doji mới ước lượng chắc được |
 
@@ -197,7 +197,7 @@ Trên **bản sao DB** của từng khách, tuyệt đối không chạy lên DB
 | SRS không khớp hành vi khách đang chạy | Ở GĐ4 so SRS với config prod; nếu cần, ghi request/response thật trên SIT làm chuẩn so sánh |
 | Điểm chưa rõ phụ thuộc người ngoài | Gửi danh sách câu hỏi sớm, gom thành một đợt |
 | Lượng code đổi lớn, khó review | AI review trước, người chỉ đọc điểm AI đánh dấu và điểm rủi ro cao |
-| Doji khác kiến trúc | Làm đầu tiên, port từng điểm lên nền `v3.0.0` chứ không `git merge` |
+| Doji khác kiến trúc | Làm đầu tiên, port từng điểm lên nền `v3.0.1` chứ không `git merge` |
 | Số liệu Doji dựa trên đọc code, chưa chạy thật | Đo lại bằng dry-run trước khi cam kết ước lượng |
 
 ## 6. Cần có ngay
@@ -205,7 +205,7 @@ Trên **bản sao DB** của từng khách, tuyệt đối không chạy lên DB
 | Cần | Cho GĐ | Ai cấp |
 |---|---|---|
 | Danh sách khách và branch tương ứng | 1 | Người nắm danh sách khách |
-| Xác nhận nền (`v3.0.0` hay bản khác) | 1 | Chủ sản phẩm |
+| Xác nhận nền (`v3.0.1` hay bản khác) | 1 | Chủ sản phẩm |
 | SRS mới nhất | 1, 3 | BA |
 | Config prod từng khách | 4 | DevOps hoặc PM |
 | Quyền vào AI-delivery | 3 | Người quản AI-delivery |
@@ -216,7 +216,7 @@ Trên **bản sao DB** của từng khách, tuyệt đối không chạy lên DB
 ## 7. Đã chốt và còn mở
 
 **Đã chốt:**
-1. Nền: `v3.0.0`.
+1. Nền: `v3.0.1`.
 2. Doji là khách đầu tiên.
 3. Một bản chạy chung, khách chỉ khác ở cấu hình.
 
