@@ -1,0 +1,93 @@
+c9cc956903|2025-04-12|DESKTOP-69TRINU\MinhHieu|Bug 91358: Lỗi hiển thị mục quản lý chữ ký / chức ký số tại màn hình bé
+    01.libs/01.rfa/src/pages/12.signature/03.CreateSignatureModal.tsx
+8b0267e827|2025-04-12|DESKTOP-69TRINU\MinhHieu|Ticket 91366: Doji_Bổ sung import excel user và export excel user
+    01.libs/01.rfa/src/pages/06.setting/05.users/01.UserList.tsx
+    01.libs/01.rfa/src/pages/06.setting/05.users/03.ImportExcelModal.tsx
+44c91080f9|2025-04-18|DESKTOP-69TRINU\MinhHieu|Ticket 91809: DOJI: Bổ sung chức năng in chữ ký ảnh tên các bước đã thiêt lập
+    01.libs/01.rfa/src/commons/services/request/request-service.ts
+a6aa15016a|2025-04-18|DESKTOP-69TRINU\MinhHieu|Ticket 91985: Thêm loading khi đăng trao đổi
+    01.libs/01.core/src/components/comment/Comment.tsx
+    01.libs/01.core/src/components/comment/Input.tsx
+    01.libs/01.core/src/components/comment/context.tsx
+    01.libs/01.rfa/src/commons/components/comment/RFANewComment.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/07.comment/01.AssignmentComment.tsx
+    01.libs/03.am/src/pages/protected/02.plan/11.plan-task-detail/04.PlanTaskCommentCard.tsx
+883b0c46ac|2025-04-25|hadh|Ticket 92281: Bổ sung thêm chức năng cho phép hiển thị nút chức năng tạo phiếu từ phiếu đã phê duyệt
+    01.libs/01.core/src/contexts/prepare/prepare-settings.ts
+    01.libs/01.rfa/src/commons/func-config/config.ts
+    01.libs/01.rfa/src/commons/func-config/func-config.ts
+    01.libs/01.rfa/src/commons/services/request/request-service.ts
+    01.libs/01.rfa/src/commons/services/request/request.ts
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/99.RFAFormWrapper.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/RFADetailButtons.tsx
+4c3bac64f7|2025-05-07|hadh|update lỗi closed reqType
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/00.RFADetail.tsx
+d56dba8f43|2025-05-07|hadh|Ticket 92281: Bổ sung thêm chức năng cho phép hiển thị nút chức năng tạo phiếu từ phiếu đã phê duyệt
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-detail-parts/BriefAndTabs.tsx
+    01.libs/01.rfa/src/pages/01.rfa/02.rfa-listing/01.RFAList.tsx
+39dc4fd426|2025-05-07|hadh|Bug 92430: [RFA- Chỉnh sửa tờ trình] Lỗi quy trình không thay đổi khi chỉnh sửa điều kiện
+    01.libs/01.core/src/components/related-item/Item.tsx
+    01.libs/01.core/src/components/related-item/RFAStatusRender.tsx
+    01.libs/01.core/src/components/related-item/icons.tsx
+43d365a01e|2025-05-07|hadh|Bug 92430: [RFA- Chỉnh sửa tờ trình] Lỗi quy trình không thay đổi khi chỉnh sửa điều kiện
+    01.libs/01.core/src/components/related-item/Group.tsx
+    01.libs/01.core/src/services/related-item/related-item-service.ts
+6636d87809|2025-05-19|hadh|update khi xóa phiếu
+    01.libs/01.rfa/src/pages/01.rfa/02.rfa-listing/01.RFAList.tsx
+    01.libs/01.rfa/src/pages/02.todo/01.RFATodoList.tsx
+a374eabd0c|2025-05-20|DESKTOP-69TRINU\MinhHieu|Ticket 91366: Doji_Bổ sung import excel user và export excel user
+    01.libs/01.rfa/src/pages/06.setting/05.users/03.ImportExcelModal.tsx
+670a2fddc4|2025-05-22|DESKTOP-69TRINU\MinhHieu|Ticket 92488: Doji: Bổ sung chức năng thêm nhanh người dùng tại màn hình cơ cấu tổ chức
+    01.libs/01.core/src/services/user/user.ts
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/01.OrgChart.tsx
+    01.libs/01.rfa/src/pages/06.setting/05.users/02.UserDetail.tsx
+5111da8ec5|2025-05-22|DESKTOP-69TRINU\MinhHieu|Ticket 91809: DOJI: Bổ sung chức năng in chữ ký ảnh theo tên các bước đã thiêt lập
+    01.libs/01.rfa/src/commons/services/request/request-service.ts
+c1e8368e43|2025-05-23|DESKTOP-69TRINU\MinhHieu|Ticket 92488: Doji: Bổ sung chức năng thêm nhanh người dùng tại màn hình cơ cấu tổ chức
+    01.libs/01.rfa/src/pages/06.setting/05.users/02.UserDetail.tsx
+8d913746c7|2025-05-24|DESKTOP-69TRINU\MinhHieu|Ticket 92488: Doji: Bổ sung chức năng thêm nhanh người dùng tại màn hình cơ cấu tổ chức
+    01.libs/01.rfa/src/pages/06.setting/05.users/02.UserDetail.tsx
+bfb9dccc23|2025-05-24|DESKTOP-69TRINU\MinhHieu|Ticket 92488: Doji: Bổ sung chức năng thêm nhanh người dùng tại màn hình cơ cấu tổ chức
+    01.libs/01.rfa/src/pages/06.setting/05.users/02.UserDetail.tsx
+d39aee77ce|2025-05-27|DESKTOP-69TRINU\MinhHieu|Ticket 91809: DOJI: Bổ sung chức năng in chữ ký ảnh theo tên các bước đã thiêt lập
+    01.libs/01.rfa/src/commons/services/request/request-service.ts
+575aaf3254|2025-08-07|Kim Thái|[#96943] Bug 96943: DOji: Lỗi chức năng recall
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+7b4e2bed95|2025-08-07|Kim Thái|[#96942] Bug 96942: DOji: Lỗi chức năng thiết lập chuyển bước
+    01.libs/01.rfa/src/pages/09.workflow-stage/99.WorkflowStage.tsx
+7a594df87c|2025-08-11|Kim Thái|[#96943] Bug 96943: DOji: Lỗi chức năng recall - chặn nút recall khi mà có đã có task support
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+d9af59f99c|2025-08-12|hoangnt|Bug 97275: DOji: Lỗi chức năng recall, 2 user xử lý đồng thời recall , phê duyệt không block màn hình
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/05.modals/RFARecallModal.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+1da2aea581|2025-08-16|Kim Thái|[#97649] Bug 97649: DOJI Lỗi: Hiển thị nút recall khi bước sau đã gửi yc bổ sung
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+892a446c50|2025-08-16|Kim Thái|[#97311] Bug 97311: DOji: Lỗi hiển thị tab tổng quan khi trả lại, yêu cầu bổ sung, từ chối sau khi thực hiện chức năng recall
+    01.libs/01.rfa/src/pages/09.workflow-stage/99.WorkflowStage.tsx
+97b7fcb391|2025-10-17|DESKTOP-69TRINU\MinhHieu|Bug 101552: Lỗi tại màn hình quản lý danh sách tham chiếu dữ liệu
+    01.libs/01.rfa/src/pages/06.setting/20.reference-data/01.ReferenceDataList.tsx
+    01.libs/01.rfa/src/pages/06.setting/20.reference-data/RefenrenceExportExcel.tsx
+7dc2296758|2025-10-17|DESKTOP-69TRINU\MinhHieu|update version fanxipan-cli
+    02.apps/01.main/package.json
+    package.json
+    yarn.lock
+4d7ce9dccd|2025-11-27|tienpt|Task 103336: Điều chỉnh trang chủ D-Office - Bổ sung link đến phòng họp và xe
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+371b12c6af|2025-11-27|tienpt|thêm kiểu cho cat
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+835f1fb32e|2025-11-27|datvt|test
+    02.apps/01.main/package.json
+    yarn.lock
+b4ccd4368d|2025-12-11|tienpt|Bug 104014: Lỗi giao diện hiển thị ngay khi truy cập vào trang
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+52b51a4806|2025-12-11|tienpt|sửa lại tỉ lệ
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+6c0a700c10|2025-12-11|tienpt|sửa lỗi giao diện
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+e6f479a712|2025-12-11|tienpt|chỉnh lỗi z index
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+e0a99d2e2a|2025-12-12|tienpt|Task 103336: Điều chỉnh trang chủ D-Office - Bổ sung link đến phòng họp và xe
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+7397c7f7b5|2026-05-29|Jsonic86|Bug 110805: DOJI - Lỗi giao diện khi thêm mới một phân hệ tại trang chủ HOME
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx

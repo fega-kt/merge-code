@@ -1,0 +1,94 @@
+a0491baab4|2024-06-04|TanDN|Thêm post check delay
+    libs/00.core/src/controllers/misc/misc.controller.ts
+870182bf4d|2024-06-04|TanDN|Fix lỗi type
+    libs/00.core/src/controllers/misc/misc.controller.ts
+40ae6675c5|2024-06-04|TanDN|Fix lỗi type
+    libs/00.core/src/controllers/misc/misc.controller.ts
+335b4625f5|2024-06-11|hadh|update giờ chạy job rfa
+    jobs/rfa-jobs/src/app/jobs/notificationNeedToHandleMail.ts
+4da97b69dd|2024-06-11|hadh|sửa config job
+    ecosystem.config.js
+47a4a616dd|2024-06-11|TanDN|Xóa api mobile
+    nginx.conf
+692e0e9d12|2024-07-05|TanDN|Thêm API mobile + addin
+    nginx.conf
+eae6c85134|2024-07-09|hadh|update add-in
+    libs/00.core/src/passport/auth.guard.ts
+3e10f6640b|2024-07-15|hadh|update API cho add-in
+    libs/am/src/services/assignment/assignment.service.ts
+ec0c3fb973|2024-07-15|hadh|thêm log
+    libs/00.core/src/controllers/activity-log/activity-log.controller.ts
+af6f3960d7|2024-07-15|hadh|update lưu log
+    libs/00.core/src/controllers/activity-log/activity-log.controller.ts
+bd8ec408d7|2024-07-18|MINH HIEU|fix lỗi không gửi thông báo đến hạn PGV
+    jobs/am-jobs/src/app/jobs/remind-assignment-deadline.ts
+20fb4fb3bb|2024-08-22|TanDN|Comment mobile + addin
+    nginx.conf
+6e4e7f8508|2024-10-02|TanDN|Fix lỗi merge code
+    libs/00.core/src/controllers/activity-log/activity-log.controller.ts
+ccd787bf8b|2024-10-02|TanDN|comment tạm mobile + addin
+    nginx.conf
+d8168d5c80|2024-10-22|Trương Minh Hiếu (DEV)|no message
+    libs/00.core-service/src/services/department/department.service.ts
+    libs/00.core-shared/src/consts/index.ts
+    libs/00.core/src/controllers/department/department.controller.ts
+    libs/00.core/src/controllers/department/department.validation.ts
+655778515a|2024-10-24|MINH HIEU|update phần cập nhật phòng ban (cho update phòng ban cha), fix lỗi check users trong phòng ban chưa check kiêm nhiệm (BE)
+    libs/00.core-service/src/services/department/department.service.ts
+    libs/00.core/src/controllers/department/department.controller.ts
+    libs/00.core/src/controllers/department/department.validation.ts
+8cc3126e63|2024-10-26|MINH HIEU|fix lỗi lấy sai user trong phòng ban tại cây CCTC (RFA)
+    libs/00.core-service/src/services/department/department.service.ts
+    libs/00.core/src/controllers/department/department.controller.ts
+32124cd436|2024-10-26|MINH HIEU|cập nhật thông tin kiêm nhiệm của user khi cập nhật phòng ban (RFA)
+    libs/00.core-service/src/services/department/department.service.ts
+2adba43b36|2024-10-25|Kim Thái|[#85462] Lỗi không chọn được phòng ban kiêm nhiệm ở quy trình
+    libs/00.core-service/src/services/principal/principal.dal.ts
+5afe4716e4|2024-11-07|TanDN|Mowr comment code
+    nginx.conf
+7d42950900|2024-11-11|Hoàng Kim Thái (DEV)|merge code task v3
+    libs/am/src/services/assignment/assignment.service.ts
+2c37d40fb6|2024-11-12|Hoàng Kim Thái (DEV)|Merged PR 16277: [#85930] fix mất người viewer khi chuyển xử lý
+    libs/am/src/services/assignment/assignment.service.ts
+0e112eb234|2024-11-14|Hoàng Kim Thái (DEV)|Merged PR 16306: fix: duplicate people
+    libs/am/src/services/assignment/assignment.service.ts
+922c05e1eb|2024-11-14|Hoàng Kim Thái (DEV)|Merged PR 16317: fix: duplicate nguoi chu tri
+    libs/am/src/services/assignment/assignment.service.ts
+e9918be96d|2024-11-12|Hoàng Kim Thái (DEV)|Merged PR 16276: [#85834] Thêm chức năng từ chối tiếp nhận
+    libs/am/src/consts/index.ts
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/controllers/assignment/assignment.validation.ts
+    libs/am/src/controllers/plan/plan.controller.ts
+    libs/am/src/services/assignment/assignment.service.ts
+    libs/am/src/services/assignment/email/assignment-mail-support.service.ts
+    libs/am/src/services/assignment/list/assignment-list-v3.service.ts
+    libs/am/src/services/report/assignment-report.dal.ts
+    libs/am/src/services/report/assignment-report.service.ts
+da78a4c0b4|2024-11-19|Kim Thái|limit fields
+    libs/am/src/services/assignment/assignment.service.ts
+36160f4e1e|2024-11-14|Hoàng Kim Thái (DEV)|Merged PR 16304: fix bugs 86236, 86240
+    libs/am/src/services/assignment/assignment.service.ts
+c43c9ced32|2024-11-22|TanDN|Thêm log loginNameQuery
+    libs/00.core/src/passport/auth.guard.ts
+1eb7a81006|2024-11-22|TanDN|Fix lỗi code
+    libs/00.core/src/passport/auth.guard.ts
+b024856ea9|2024-12-10|haihm|fix bug truong nghiepVu eform
+    libs/am/src/services/assignment/email/assignment-mail-support.service.ts
+8a72974d7d|2024-12-10|TanDN|Fix lỗi type
+    libs/00.core/src/passport/auth.guard.ts
+166f066cfb|2024-12-17|TanDN|Back lai code cu
+    libs/00.core/src/passport/auth.guard.ts
+2190d858b2|2025-02-10|hoangnt|Ticket 88467: DOJI Office - Điều chỉnh setting các job nhắc việc hàng ngày để không gửi email thông báo vào thứ 7 và chủ nhật
+    jobs/am-jobs/src/app/jobs/create-report-progress-assgiment.ts
+    jobs/am-jobs/src/app/jobs/remind-assignment-deadline.ts
+    jobs/am-jobs/src/app/jobs/remind-report-progress-deadline.ts
+    jobs/am-jobs/src/app/jobs/remind-report-progress-duadate.ts
+    jobs/rfa-jobs/src/app/jobs/notificationNeedToHandleMail.ts
+    jobs/rfa-jobs/src/app/jobs/overdue-mail.ts
+    libs/am/src/services/report/assignment-report.dal.ts
+    libs/am/src/services/report/assignment-report.service.ts
+008ccc0923|2025-02-18|MINH HIEU|Ticket 85864: DOJI: lỗi import excel phòng ban sơ đồ tổ chức
+    libs/00.core-service/src/services/department/department.service.ts
+c669248580|2025-02-18|hoangnt|sửa lỗi báo cáo
+    libs/am/src/services/report/assignment-report.dal.ts
+    libs/am/src/services/report/assignment-report.service.ts

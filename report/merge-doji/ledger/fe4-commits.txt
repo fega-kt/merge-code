@@ -1,0 +1,176 @@
+3202c7831e|2026-06-10|tienpt|bug 111386
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+680f3c1196|2026-07-04|thetvfxp|Lỗi giao diện khi form có dạng số thập phân
+    01.libs/01.core/src/components/form-generator/fields/Calculator.tsx
+61222d4c7b|2026-07-08|sonni|Task 112114: Doji - RFA - Thêm cấu hình để hiển thị số lẻ tại trường total của bảng
+    01.libs/01.core/src/components/form-generator/field-config/number-field.ts
+    01.libs/01.core/src/components/form-generator/fields/Number.tsx
+e9ea0df173|2026-07-08|sonni|xử lý format bằng precision
+    01.libs/01.core/src/components/form-generator/fields/json/layouts/Footer.tsx
+5e25f10b58|2026-07-08|sonni|add file PLAN
+    .plans/PLAN-112114.md
+bd41f1ad1b|2026-07-15|sonni|Task 112114: Doji - RFA - Thêm cấu hình để hiển thị số lẻ tại trường total của bảng
+    .plans/PLAN-112114.md
+    01.libs/01.core/src/components/form-generator/fields/Number.tsx
+    01.libs/01.core/src/components/form-generator/fields/json/layouts/Footer.tsx
+    01.libs/01.core/src/components/form-generator/fields/json/native-table/NativeFooter.tsx
+2fe8d0ecaa|2026-07-24|sonni|fix lỗi bị chặn nhập số lần đầu
+    01.libs/01.core/src/components/form-generator/fields/Number.tsx
+980199077e|2026-08-05|DESKTOP-69TRINU\MinhHieu|update domain api Doji SIT
+    02.apps/01.main/env/dojisit/.env.production
+a67fc95851|2026-08-18|tienpt|bug 113901
+    01.libs/01.core/src/components/form-generator/fields/Number.tsx
+8996e03b5c|2026-08-20|hadh|Task 113900: Doji - RFA - Update giao diện trường Thời gian tại màn Mua sắm và bổ sung filter
+    01.libs/01.rfa/src/pages/01.rfa/02.rfa-listing/01.RFAList.tsx
+    01.libs/01.rfa/src/pages/07.search/01.SearchList.tsx
+fd7e415e17|2026-09-21|FX\thetv|Doji - RFA - Cập nhật format hiển thị các trường số tiền
+    .plans/PLAN-114849.md
+    01.libs/01.core/src/components/form-generator/fields/Calculator.tsx
+    01.libs/01.core/src/components/form-generator/fields/Number.tsx
+    01.libs/01.core/src/components/form-generator/fields/json/layouts/Footer.tsx
+    01.libs/01.core/src/components/form-generator/fields/json/native-table/NativeFooter.tsx
+    01.libs/01.core/src/utils/format-utils.ts
+f47225975a|2026-09-22|FX\thetv|add review code
+    .azure-pipelines/azure-pipelines.claude.yml
+4bf9b1313e|2026-09-26|FX\thetv|Doji - RFA - Ấn Enter bị mất số
+    .plans/PLAN-115244.md
+    01.libs/01.core/src/components/form-generator/fields/Number.tsx
+e347ff29a3|2026-09-26|FX\thetv|Sửa theo comment
+    .plans/PLAN-115244.md
+    01.libs/01.core/src/components/form-generator/fields/Number.tsx
+5dc30f40be|2026-11-02|FX\thetv|Cập nhật cho màn hình Phiếu giao việc đã giao (Chủ thể giao việc)
+    .plans/PLAN-phieu-giao-viec-da-giao.md
+    01.libs/01.core/src/components/PageContainer.tsx
+    01.libs/03.am/src/App.tsx
+    01.libs/03.am/src/commons/components/dropdown-select-field/dropdown-select-due-range.tsx
+    01.libs/03.am/src/commons/services/assignments/assignment-service.ts
+    01.libs/03.am/src/commons/utils/assigned-due-range.ts
+    01.libs/03.am/src/commons/utils/assigned-quick-filter-preference.ts
+    01.libs/03.am/src/commons/utils/assigned-roles.ts
+    01.libs/03.am/src/commons/utils/indexed-db-store.ts
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/01.AssignmentListView.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/02.AssignmentListViewFilterForm.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/03.AssignmentListViewQuickFilterForm.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/03.assignment-list-view-quick-filter-form.module.scss
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/04.AssignedListViewLoader.tsx
+5e16ae4367|2026-11-02|FX\thetv|Sửa theo comment
+    .plans/PLAN-phieu-giao-viec-da-giao.md
+    01.libs/03.am/src/commons/services/assignments/assignment-service.ts
+    01.libs/03.am/src/commons/utils/assigned-quick-filter-preference.ts
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/01.AssignmentListView.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/02.AssignmentListViewFilterForm.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/03.AssignmentListViewQuickFilterForm.tsx
+166e2c979a|2026-11-02|FX\thetv|SỬa theo comment
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/01.AssignmentListView.tsx
+ab904c6790|2026-11-02|FX\thetv|Bổ sung - view phiếu giao việc do tôi quản lý
+    .plans/PLAN-phieu-don-vi.md
+    01.libs/03.am/src/App.tsx
+    01.libs/03.am/src/commons/constants/index.tsx
+    01.libs/03.am/src/commons/services/assignments/assignment-service.ts
+    01.libs/03.am/src/commons/utils/assigned-quick-filter-preference.ts
+    01.libs/03.am/src/commons/utils/assigned-screen.ts
+    01.libs/03.am/src/pages/protected/00.layouts/02.sidebar/Sidebar.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/01.AssignmentListView.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/02.AssignmentListViewFilterForm.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/03.AssignmentListViewQuickFilterForm.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/04.AssignedListViewLoader.tsx
+48a27d02bd|2026-11-02|FX\thetv|SỬa theo comment
+    .plans/PLAN-phieu-don-vi.md
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/01.AssignmentListView.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/02.AssignmentListViewFilterForm.tsx
+53fd328540|2026-11-03|sonni|Task 116965: UC05-01-Chức năng hoàn thành phiếu cho người giao việc
+    .plans/PLAN-116965.md
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/01.ActivityLogDetailPanel.tsx
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/02.activity-log-list-item-fields-based-on-action/32.ActiveCompleteField.tsx
+    01.libs/03.am/src/commons/components/svgicons/svg-icons.tsx
+    01.libs/03.am/src/commons/services/activity-log/activity-log.service.ts
+    01.libs/03.am/src/commons/services/assignments/assignment-service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/01.ActionBar.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/02.BtnDisplayConditions.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/03.ActiveCompleteModal.tsx
+66757c3df8|2026-11-03|Trần Quốc Đạt|Task 116764: UC03 - Bổ sung đếm số lượt báo cáo hoàn thành
+    .plans/PLAN-116764.md
+    01.libs/03.am/src/commons/components/assignment-progress-last-update-display/AssignmentProgressLastUpdate.tsx
+    01.libs/03.am/src/commons/services/assignments/assignment.ts
+    01.libs/03.am/src/commons/services/report-complete/report-complete.entity.ts
+    01.libs/03.am/src/commons/services/report-complete/report-complete.service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/02.brief-tab/01.BriefAndTabs.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/03.related-item/00.NewAssignmentRelatedItemDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/01.ReportCompleteTabPane.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/02.ReportWorkResult.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteCreateModal.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteDraft.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/01.ReportCompleteTabPane3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/02.ReportCompleteCreateModal3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/03.ReportCompleteDraft3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/05.ReportWorkResult3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/01.ReportCompleteTabPane4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/02.ReportCompleteCreateModal4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/05.ReportWorkResult4.tsx
+2281efdb6e|2026-11-03|Trần Quốc Đạt|Task 116764: UC03 - Bổ sung đếm số lượt báo cáo hoàn thành
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/03.ReportCompleteDraft4.tsx
+fe33b1d08b|2026-11-03|Trần Quốc Đạt|Task 116764: UC03 - Bổ sung đếm số lượt báo cáo hoàn thành
+    .plans/PLAN-116764.md
+    01.libs/03.am/src/commons/services/report-complete/report-complete.service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/02.ReportCompleteCreateModal3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/03.ReportCompleteDraft3.tsx
+2a0f9a05e4|2026-11-03|sonni|Task 116966: UC05-02: Chức năng Thiết lập PGV - Thêm tùy chỉnh tự động hoàn thành khi gửi báo cáo hoàn thành trên phiếu giao việc
+    .plans/PLAN-116966.md
+    01.libs/03.am/src/commons/services/assignments/assignment.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/01.ActionBar.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/02.BtnDisplayConditions.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/00.AssignmentGeneralTabPane.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/02.AssignmentSettingModalNew.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/03.CompleteReportSetting.tsx
+18888ee66d|2026-11-04|sonni|[#117108]
+    .plans/PLAN-117108.md
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/02.AssignmentSettingModalNew.tsx
+38db22f1d0|2026-11-04|sonni|[#116766]
+    .plans/PLAN-116766.md
+    01.libs/01.core/src/components/notification/entity/notification-am.ts
+    01.libs/01.core/src/components/notification/notification-icon.tsx
+    01.libs/03.am/src/commons/services/plan/plan.entity.ts
+    01.libs/03.am/src/pages/protected/02.plan/01.new-plan/01.NewPlanModal.tsx
+0fd586265b|2026-11-05|sonni|Task 117054: UC04 - 01 - Thêm tùy chỉnh thiết lập cảnh báo phiếu giao việc đến/quá hạn
+    .plans/PLAN-117054.md
+    01.libs/03.am/src/commons/services/assignments/assignment.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/00.AssignmentGeneralTabPane.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/02.AssignmentSettingModalNew.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/04.AlertSetting.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/assignment-alert-utils.ts
+943b9fff51|2026-11-05|sonni|fix UI modal
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/02.AssignmentSettingModalNew.tsx
+af31a34e64|2026-11-05|sonni|[#117108] Chờ BE tự phê duyệt xong rồi mới tải lại phiếu sau khi gửi báo cáo hoàn thành
+    .plans/PLAN-117108.md
+    01.libs/03.am/src/commons/services/report-complete/report-complete.service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteCreateModal.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteDraft.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/02.ReportCompleteCreateModal3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/03.ReportCompleteDraft3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/02.ReportCompleteCreateModal4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/03.ReportCompleteDraft4.tsx
+e2cb2d671e|2026-11-05|sonni|[#117153] Gửi email + thông báo khi tạo mới/chỉnh sửa Rủi ro & Vấn đề phát sinh (FE)
+    .plans/PLAN-117153.md
+    01.libs/01.core/src/components/notification/entity/notification-am.ts
+    01.libs/01.core/src/components/notification/notification-icon.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/07.RiskTab/04.RiskModalNew.tsx
+caf5b02ca2|2026-11-05|sonni|Task 117160: UC06 03 - Cập nhật gửi email thông báo khi chỉnh sửa Phiếu giao việc
+    .plans/PLAN-117160.md
+    01.libs/03.am/src/commons/services/assignments/assignment-service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentUpdateEmailModal.tsx
+5dc1aee45d|2026-11-06|sonni|fix icon required
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentUpdateEmailModal.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/07.RiskTab/04.RiskModalNew.tsx
+    01.libs/03.am/src/pages/protected/02.plan/01.new-plan/01.NewPlanModal.tsx
+06b2a0c2f0|2026-11-06|sonni|[#117326]
+    .plans/PLAN-117326.md
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/01.ActivityLogDetailPanel.tsx
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/02.activity-log-list-item-fields-based-on-action/33.ApprovedCompleteReportByEmailField.tsx
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/02.activity-log-list-item-fields-based-on-action/34.RejectCompleteReportByEmailField.tsx
+    01.libs/03.am/src/commons/services/activity-log/activity-log.service.ts
+ccc81a4707|2026-11-06|sonni|Bug 117328: Từ chối báo cáo hoàn thành: Email không hiển thị nội dung ghi chú
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/04.ReportCompleteApproval4.tsx

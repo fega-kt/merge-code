@@ -1,0 +1,16 @@
+➤ YN0000: · Yarn 4.1.1
+➤ YN0000: ┌ Resolution step
+➤ YN0000: └ Completed in 0s 835ms
+➤ YN0000: ┌ Fetch step
+➤ YN0000: └ Completed in 7s 178ms
+➤ YN0000: ┌ Link step
+➤ YN0007: │ @pnp/sp@npm:3.23.0 must be built because it never has been before or the last one failed
+➤ YN0007: │ @nestjs/core@npm:10.3.0 [3ef06] must be built because it never has been before or the last one failed
+➤ YN0007: │ @swc/core@npm:1.3.101 [a706a] must be built because it never has been before or the last one failed
+➤ YN0007: │ nx@npm:17.1.3 [61cb8] must be built because it never has been before or the last one failed
+➤ YN0007: │ sharp@npm:0.32.6 must be built because it never has been before or the last one failed
+➤ YN0007: │ core-js@npm:3.34.0 must be built because it never has been before or the last one failed
+➤ YN0007: │ fanxipan-cli@npm:1.0.26 must be built because it never has been before or the last one failed
+➤ YN0007: │ ngo-backend-core@workspace:. must be built because it never has been before or the last one failed
+➤ YN0000: └ Completed in 18m 17s
+➤ YN0000: · Done in 18m 25s

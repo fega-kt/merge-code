@@ -1,0 +1,102 @@
+b75f79907e|2025-02-19|hoangnt|Revert "Merge remote-tracking branch 'origin/deploy/dojisit' into users/hoangnt/doji"
+    nginx.conf
+dc7e5e035f|2025-02-19|hoangnt|comment mobile
+    nginx.conf
+e54f13d4eb|2025-02-25|hoangnt|Ticket 86857: DOJI - Office - Bổ sung thêm các cột thông tin trong các báo cáo
+    libs/am/src/services/assignment/list/assignment-list-v3.service.ts
+4aa7b0d710|2025-02-25|hoangnt|Ticket 88467: DOJI Office - Điều chỉnh setting các job nhắc việc hàng ngày để không gửi email thông báo vào thứ 7 và chủ nhật
+    jobs/am-jobs/src/app/jobs/email/plan/cron/cron-mail-plan-task.ts
+6ffa3be428|2025-03-12|hoangnt|update sort user
+    libs/00.core-service/src/services/principal/principal.dal.ts
+    libs/00.core-service/src/services/principal/principal.service.ts
+54b935843c|2025-03-13|hadh|update
+    package.json
+062b23e048|2025-03-14|hadh|Ticket 90728: DOJI Office - Thêm một field check box trên PGV để cho phép / không cho phép Chủ trì thay đổi người phối hợp
+    libs/am/src/controllers/assignment/assignment.validation.ts
+    libs/am/src/entities/assignment/assignment.entity.ts
+    libs/am/src/services/assignment/assignment.service.ts
+f8b47ee9bb|2025-03-14|hadh|Ticket 90732: DOJI Office - Thêm option chọn tắt nhận email thông báo từ hệ thống vào tùy chỉnh thời gian nhận thông báo
+    libs/00.core-service/src/entities/user/user.entity.ts
+    libs/00.core/src/controllers/user/user.validation.ts
+e77e374830|2025-03-14|hadh|update
+    libs/00.core-service/src/entities/user/user.entity.ts
+8d38c20284|2025-03-15|hoangnt|Ticket 90736: DOJI Office - Thêm tính năng recall phê duyệt
+    libs/rfa/src/consts/index.ts
+    libs/rfa/src/controllers/workflow-actions/workflow-actions.controller.ts
+    libs/rfa/src/controllers/workflow-actions/workflow-actions.validation.ts
+    libs/rfa/src/entities/notification/notification.entity.ts
+    libs/rfa/src/services/index.ts
+    libs/rfa/src/services/workflow-task/workflow-task.service.ts
+    libs/rfa/src/services/workflow/workflow-expanded.service.ts
+    libs/rfa/src/services/workflow/workflow-recall.service.ts
+    libs/rfa/src/services/workflow/workflow-sendemail.service.ts
+    package.json
+3412ec78cf|2025-03-15|hoangnt|Ticket 90103: DOJI OFFICE_Điều chỉnh phần báo cáo hoàn thành
+    libs/am/src/entities/report-complete/report-complete.entity.ts
+9b9bd633fc|2025-03-17|hoangnt|lỗi xoá chữ ký số
+    libs/00.core/src/controllers/digi-sign-account/digi-sign-account.controller.ts
+520a0770a1|2025-03-18|hadh|update cout trang chủ
+    libs/am/src/services/count-sidebar/count-sidebar.service.ts
+6633a8e817|2025-03-18|hadh|Ticket 90728: DOJI Office - Thêm một field check box trên PGV để cho phép / không cho phép Chủ trì thay đổi người phối hợp
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/services/assignment/assignment.service.ts
+f88c107e9f|2025-03-19|hadh|update đếm count home
+    libs/am/src/services/count-sidebar/count-sidebar.service.ts
+37138b2177|2025-03-19|hadh|Ticket 90729: DOJI office - Thêm tính năng hoàn thành công việc nhanh
+    libs/am/src/consts/index.ts
+    libs/am/src/services/assignment/assignment.service.ts
+39fa57aee6|2025-03-19|hoangnt|update
+    libs/00.core-service/src/services/principal/principal.dal.ts
+f9a3b9a2a3|2025-03-21|hoangnt|thêm modal xác nhận phê duyệt lại
+    libs/rfa/src/controllers/workflow-actions/workflow-actions.controller.ts
+    libs/rfa/src/controllers/workflow-actions/workflow-actions.validation.ts
+    libs/rfa/src/services/workflow/workflow-recall.service.ts
+b38d111f45|2025-04-03|Hoàng Kim Thái (DEV)|Merged PR 18342: pick code v35
+    libs/am/src/controllers/gantt/gantt.controller.ts
+    libs/am/src/controllers/gantt/gantt.validator.ts
+    libs/am/src/services/plan-task/plan-task-cud.service.ts
+ab388d61e6|2025-04-03|Hoàng Kim Thái (DEV)|Merged PR 18348: Merged PR 18342: pick code v35
+    libs/am/src/controllers/gantt/gantt.controller.ts
+    libs/am/src/controllers/gantt/gantt.validator.ts
+    libs/am/src/services/plan-task/plan-task-cud.service.ts
+ce5f5dcac7|2025-04-12|DESKTOP-69TRINU\MinhHieu|Ticket 91366: Doji_Bổ sung import excel user và export excel user
+    libs/00.core-service/src/services/user/user.service.ts
+e737236c43|2025-04-25|hadh|Ticket 92281: Bổ sung thêm chức năng cho phép hiển thị nút chức năng tạo phiếu từ phiếu đã phê duyệt
+    libs/rfa/src/consts/index.ts
+    libs/rfa/src/controllers/request/request.controller.ts
+    libs/rfa/src/controllers/request/request.validation.ts
+    libs/rfa/src/entities/request/request.entity.ts
+    libs/rfa/src/services/request/request.service.ts
+180c076ca1|2025-05-06|DESKTOP-69TRINU\MinhHieu|Ticket 91366: Doji_Bổ sung import excel user và export excel user
+    libs/00.core-service/src/services/user/user.service.ts
+f27b024a39|2025-05-06|DESKTOP-69TRINU\MinhHieu|Ticket 91366: Doji_Bổ sung import excel user và export excel user
+    libs/00.core-service/src/services/user/user.service.ts
+569fc834cb|2025-05-07|hadh|Bug 92430: [RFA- Chỉnh sửa tờ trình] Lỗi quy trình không thay đổi khi chỉnh sửa điều kiện
+    libs/00.core-service/src/entities/related-item/related-item.entity.ts
+    libs/00.core-service/src/services/related-item/related-item.service.ts
+    libs/rfa/src/services/related-item/related-item.service.ts
+647bf1c696|2025-05-19|hadh|update lỗi khi hủy phiếu
+    libs/rfa/src/services/workflow/workflow-cancel.service.ts
+a51bdb1baf|2025-05-20|hadh|xóa lệnh thừa
+    package.json
+7605a64f93|2025-05-20|DESKTOP-69TRINU\MinhHieu|Ticket 91366: Doji_Bổ sung import excel user và export excel user
+    libs/00.core-service/src/services/user/user.service.ts
+c99d175a36|2025-05-21|hadh|update tạo related Items
+    libs/rfa/src/entities/request/request.entity.ts
+    libs/rfa/src/services/request/request.service.ts
+e47518e60a|2025-05-21|hadh|update
+    libs/rfa/src/services/request/request.service.ts
+1256282e05|2025-05-21|hadh|Ticket 92935: DOji_Bổ sung thêm liên kết phiếu
+    libs/rfa/src/services/request/request.service.ts
+b0ac6d9a2a|2025-05-22|DESKTOP-69TRINU\MinhHieu|Ticket 92488: Doji: Bổ sung chức năng thêm nhanh người dùng tại màn hình cơ cấu tổ chức
+    libs/00.core-service/src/entities/user/user.entity.ts
+    libs/00.core/src/controllers/user/user.validation.ts
+7cd3dce5b7|2025-05-24|DESKTOP-69TRINU\MinhHieu|Ticket 92488: Doji: Bổ sung chức năng thêm nhanh người dùng tại màn hình cơ cấu tổ chức
+    libs/00.core-service/src/services/user/user.service.ts
+43c781b0f0|2025-08-07|Kim Thái|[#96943] Bug 96943: DOji: Lỗi chức năng recall
+    libs/rfa/src/services/workflow/workflow-approve.service.ts
+    libs/rfa/src/services/workflow/workflow-recall.service.ts
+3b6facc8f3|2025-08-07|Kim Thái|[#96942] Bug 96942: DOji: Lỗi chức năng thiết lập chuyển bước
+    libs/rfa/src/services/workflow/workflow-return.service.ts
+3562825944|2025-08-14|hoangnt|Bug 97311: DOji: Lỗi hiển thị tab tổng quan khi trả lại, yêu cầu bổ sung, từ chối sau khi thực hiện chức năng recall
+    libs/rfa/src/services/workflow/workflow-recall.service.ts

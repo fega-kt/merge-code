@@ -1,0 +1,21 @@
+➤ YN0000: · Yarn 4.1.1
+➤ YN0000: ┌ Resolution step
+➤ YN0000: └ Completed in 0s 902ms
+➤ YN0000: ┌ Post-resolution validation
+➤ YN0060: │ @swc/core is listed by your project with version 1.3.107, which doesn't satisfy what @swc-node/register (p2e944) and other dependencies request (>=1.4.13).
+➤ YN0086: │ Some peer dependencies are incorrectly met; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
+➤ YN0000: └ Completed
+➤ YN0000: ┌ Fetch step
+➤ YN0000: └ Completed in 7s 588ms
+➤ YN0000: ┌ Link step
+➤ YN0007: │ nx@npm:19.4.4 [e001f] must be built because it never has been before or the last one failed
+➤ YN0007: │ @pnp/sp@npm:3.25.0 must be built because it never has been before or the last one failed
+➤ YN0007: │ sharp@npm:0.32.6 must be built because it never has been before or the last one failed
+➤ YN0007: │ @nestjs/core@npm:10.3.10 [3ef06] must be built because it never has been before or the last one failed
+➤ YN0007: │ @swc/core@npm:1.3.107 [86c72] must be built because it never has been before or the last one failed
+➤ YN0007: │ nx@npm:17.1.3 [61cb8] must be built because it never has been before or the last one failed
+➤ YN0007: │ core-js@npm:3.37.1 must be built because it never has been before or the last one failed
+➤ YN0009: │ nx@npm:19.4.4 [e001f] couldn't be built successfully (exit code 1, logs can be found here: C:\Users\admin\AppData\Local\Temp\xfs-e0c077d6\build.log)
+➤ YN0009: │ nx@npm:19.4.4 [e001f] couldn't be built successfully (exit code 1, logs can be found here: C:\Users\admin\AppData\Local\Temp\xfs-9de9a599\build.log)
+➤ YN0000: └ Completed in 18m 11s
+➤ YN0000: · Failed with errors in 18m 20s

@@ -1,0 +1,110 @@
+11ac191004|2024-06-18|TanDN|Update upload file
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/00.RFADetail.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-detail-parts/AttachmentCard.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-detail-parts/MainDocCard.tsx
+2ec624edce|2024-06-12|MINH HIEU|thêm lại parser input number core
+a483b5a8aa|2024-07-26|TanDN|fix: reponsive module home
+    01.libs/04.home/src/pages/protected/01.HomeContent/00.Content.tsx
+2322bd1d7f|2024-07-30|Hoàng Kim Thái (DEV)|Merged PR 14283: fix: lệch yarn lock v3/main
+    yarn.lock
+85b66487d2|2024-08-21|TanDN|Thêm build dojisit
+    02.apps/01.main/package.json
+4e1446a194|2024-08-21|TanDN|Update setting chữ ký số
+    01.libs/01.rfa/src/pages/12.signature/03.CreateSignatureModal.tsx
+7aaac005ea|2024-08-21|TanDN|Thêm folder dojisit
+    02.apps/01.main/env/dojisit/.env.development
+    02.apps/01.main/env/dojisit/.env.production
+9bf9e04da9|2024-08-22|TanDN|Update api sit
+    02.apps/01.main/env/dojisit/.env.production
+fc183781ce|2024-09-27|TanDN|Fix lỗi merge code
+    02.apps/01.main/package.json
+d326efdf70|2024-09-27|TanDN|Fix lỗi merge code
+    02.apps/01.main/package.json
+f30d9ce5cb|2024-09-27|TanDN|Fix lỗi merge code
+    01.libs/01.core/src/contexts/prepare/prepare-settings.ts
+eb04091ca0|2024-10-14|Trương Minh Hiếu (DEV)|Merged PR 15760: Thêm cột export excel user (RFA)
+    01.libs/01.rfa/src/pages/06.setting/05.users/01.UserList.tsx
+1d55347ed2|2024-10-15|Trương Minh Hiếu (DEV)|Merged PR 15782: ẩn filter theo loại công việc và trạng thái ở list PGV của admin
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/02.AssignmentListViewFilterForm.tsx
+9d79c5aa9b|2024-10-22|MINH HIEU|no message
+    01.libs/01.core/src/services/department/department-service.ts
+    01.libs/01.rfa/src/commons/misc/const.ts
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/01.OrgChart.tsx
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/03.DepartmentInfoModal.tsx
+376fa4c11e|2024-10-25|MINH HIEU|no message
+    01.libs/01.core/src/services/department/department-service.ts
+f74e8c2710|2024-10-24|MINH HIEU|update phần cập nhật phòng ban (cho update phòng ban cha)
+    01.libs/01.core/src/components/department-picker/01.DepartmentPicker.tsx
+    01.libs/01.core/src/services/department/department-service.ts
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/03.DepartmentInfoModal.tsx
+d7123ad5a4|2024-10-25|MINH HIEU|update PR
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/03.DepartmentInfoModal.tsx
+7ef75c32f1|2024-10-25|MINH HIEU|update PR
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/03.DepartmentInfoModal.tsx
+5990a43d79|2024-10-25|MINH HIEU|fix lỗi load cây phòng ban khi cập nhật phòng ban
+    01.libs/01.core/src/services/department/department-service.ts
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/01.OrgChart.tsx
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/03.DepartmentInfoModal.tsx
+bfa23567fb|2024-10-26|MINH HIEU|fix lỗi lấy sai user trong phòng ban tại cây CCTC (RFA)
+    01.libs/01.core/src/services/department/department-service.ts
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/01.OrgChart.tsx
+19134fa843|2024-10-18|Kim Thái|[#84891] Bổ sung thêm config cho phép lựa chọn click or hover people picker
+    01.libs/01.core/src/components/Avatar.tsx
+    01.libs/01.core/src/components/department-picker/01.DepartmentPicker.tsx
+    01.libs/01.core/src/components/people-picker/PeoplePicker.tsx
+    01.libs/01.core/src/contexts/prepare/prepare-settings.ts
+d0fffbf1fe|2024-10-21|Kim Thái|fix : type action avatar
+    01.libs/01.core/src/components/Avatar.tsx
+    01.libs/01.core/src/components/people-picker/PeoplePicker.tsx
+05f0a95967|2024-10-18|MINH HIEU|thêm chức năng chọn toàn bộ user trong group thay vì chọn group phê duyệt (RFA)
+    01.libs/01.core/src/components/people-picker/PeoplePicker.tsx
+    01.libs/01.core/src/contexts/prepare/prepare-settings.ts
+    01.libs/01.rfa/src/pages/08.workflow-config/03.1.WorkflowConfigStepPO.tsx
+791b4677f1|2024-11-05|MINH HIEU|thêm icon ở label của các vai trò PGV (Doji)
+    01.libs/03.am/src/commons/am-icon/am-icons.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/03.GeneralTabForce.tsx
+ff57944cf9|2024-11-12|Hoàng Kim Thái (DEV)|pick code v3 task 85834
+    01.libs/01.core/src/contexts/prepare/prepare-settings.ts
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/01.ActivityLogDetailPanel.tsx
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/02.activity-log-list-item-fields-based-on-action/33.AssignmentRefuse.tsx
+    01.libs/03.am/src/commons/components/assignment-progress-display/AssignmentProgressDisplay.tsx
+    01.libs/03.am/src/commons/components/full-modal/FullModal.tsx
+    01.libs/03.am/src/commons/components/svgicons/svg-icons.tsx
+    01.libs/03.am/src/commons/services/activity-log/activity-log.service.ts
+    01.libs/03.am/src/commons/services/assignments/assignment-service.ts
+    01.libs/03.am/src/commons/services/assignments/assignment.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/00.title-topbar/01.TitleAndTopbar.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/01.ActionBar.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/02.BtnDisplayConditions.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/01.AssignmentListView.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/02.AssignmentListViewFilterForm.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/03.AssignmentListViewQuickFilterForm.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/06.assignment-modal/08.AssignmentRefuse.tsx
+5868b145c4|2024-11-12|Hoàng Kim Thái (DEV)|Merged PR 16278: [#85930] Cho phép chuyển xử lý khi ở not started
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/02.BtnDisplayConditions.tsx
+643f574b36|2024-11-14|Hoàng Kim Thái (DEV)|Merged PR 16305: fix bugs 86240, 86237
+    01.libs/03.am/src/commons/components/svgicons/svg-icons.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/01.ActionBar.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/02.AssignmentListViewFilterForm.tsx
+1e4b759988|2024-12-10|haihm|fix icon close doji
+    01.libs/03.am/src/commons/components/icons/Icon.tsx
+f38d9397c9|2024-12-11|haihm|fix icon close doji
+    01.libs/03.am/src/commons/components/icons/Icon.tsx
+a277a0427f|2025-02-10|hoangnt|Ticket 86857: DOJI - Office - Bổ sung thêm các cột thông tin trong các báo cáo
+    01.libs/03.am/src/pages/protected/04.report/01.assignments/01.AssginmentListReport/01.AssignmentReportList.tsx
+a7c0838ee1|2025-02-10|hoangnt|Ticket 88466: DOJI Office - Thêm setting thay nền cho đồng hồ chạy thời gian
+    01.libs/03.am/src/commons/am-icon/am-icons.tsx
+    01.libs/03.am/src/commons/components/full-modal/01.DueDateRender.tsx
+1cbc134faa|2025-02-13|hoangnt|Ticket 88466: DOJI Office - Thêm setting thay nền cho đồng hồ chạy thời gian
+    01.libs/01.core/src/contexts/prepare/prepare-settings.ts
+    01.libs/03.am/src/commons/components/full-modal/01.DueDateRender.tsx
+a641cf575b|2025-02-13|hoangnt|Ticket 88466: DOJI Office - Thêm setting thay nền cho đồng hồ chạy thời gian
+    01.libs/03.am/src/commons/components/full-modal/01.DueDateRender.tsx
+2fb5c4b691|2025-02-18|MINH HIEU|Ticket 88759: Xử lý chặn gửi báo cáo khi upload file không thành công
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/03.ProgressTab/ProgressReportModal.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteCreateModal.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteDraft.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/02.ReportCompleteCreateModal4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/03.ReportCompleteDraft4.tsx

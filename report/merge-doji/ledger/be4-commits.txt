@@ -1,0 +1,122 @@
+67eb96620a|2026-11-06|sonni|Bug 117333: Phê duyệt hoàn thành: Người dùng thao tác được đồng thời và ghi nhận nhiều kết quả cùng lúc
+    .plans/PLAN-117333.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+d4ff9f4377|2026-11-06|sonni|resolve comment
+    .plans/PLAN-117333.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+1b17358c6c|2026-11-06|sonni|resolve comment
+    .plans/PLAN-117333.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+3f11268e78|2026-11-06|tienpt|task 117311
+    Dockerfile
+6bddb4efcb|2026-11-06|sonni|resolve comment
+    .plans/PLAN-117333.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+44d0310db7|2026-11-06|sonni|resolve conflict
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+f90c161b57|2026-11-09|sonni|[#117493] Bug 117493: Thiết lập PGV: Không lưu được thay đổi thiết lập báo cáo
+    .plans/PLAN-117493.md
+    libs/am/src/services/assignment/assignment.service.ts
+f6ec0be468|2026-11-10|sonni|Bug 117563: Emai phê duyệt: không mở được preview file đính kèm
+    .plans/PLAN-117326.md
+    libs/am/src/services/report-complete/report-complete-attachment-link.service.ts
+328df2d909|2026-11-12|sonni|Task 117691: Cập nhật THÊM logic cho Task 117108: UC05-02 - Xử lý Gửi báo cáo hoàn thành theo Thiết lập báo cáo hoàn thành
+    .plans/PLAN-117691.md
+    libs/am/src/services/assignment-work-item/assignment-work-item-mail-support.service.ts
+    libs/am/src/services/report-complete/report-complete-auto-approve.service.ts
+97254c4760|2026-11-17|sonni|fix url
+    .plans/PLAN-117326.md
+    libs/am/src/services/report-complete/report-complete-attachment-link.service.ts
+79f024440b|2026-11-18|sonni|[#118190] Bug 118190: Hoàn thành PGV: Chủ động hoàn thành ở tab Hoàn thành không có dữ liệu gì
+    .plans/PLAN-118190.md
+    libs/am/src/entities/assignment/assignment.entity.ts
+    libs/am/src/services/assignment/assignment-active-complete.service.ts
+    libs/am/src/services/assignment/assignment.service.ts
+70ada12e8d|2026-11-18|sonni|[#118171] Bug 118171: Báo Cáo hoàn thành: Reload khi bấm gửi báo cáo số lượt đếm không tăng khi gửi báo cáo
+    .plans/PLAN-118171.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+e9347fb34d|2026-11-18|sonni|Revert "[#118190] Bug 118190: Hoàn thành PGV: Chủ động hoàn thành ở tab Hoàn thành không có dữ liệu gì"
+    .plans/PLAN-118190.md
+    libs/am/src/entities/assignment/assignment.entity.ts
+    libs/am/src/services/assignment/assignment-active-complete.service.ts
+    libs/am/src/services/assignment/assignment.service.ts
+8f5b254744|2026-11-18|sonni|[#118190] Bug 118190: Chủ động hoàn thành tạo báo cáo hoàn thành đã duyệt để tab Hoàn thành có dữ liệu
+    .plans/PLAN-118190.md
+    libs/am/src/services/assignment/assignment-active-complete.service.ts
+3e394ec9e2|2026-11-18|sonni|[#118190] Bug 118190: Chủ động hoàn thành tính 1 lượt báo cáo (submitCount = 1)
+    .plans/PLAN-118190.md
+    libs/am/src/services/assignment/assignment-active-complete.service.ts
+d62957a37a|2026-11-18|sonni|[#118190] Bug 118190: Lưu tài liệu đính kèm của báo cáo chủ động hoàn thành đúng thư mục AWI/<reportId>
+    .plans/PLAN-118190.md
+    libs/am/src/controllers/assignment/assignment.validation.ts
+    libs/am/src/services/assignment/assignment-active-complete.service.ts
+a2f0444d88|2026-11-18|sonni|[#118190] Bug 118190: Chặn reportId do client gửi trùng báo cáo đã có
+    libs/am/src/services/assignment/assignment-active-complete.service.ts
+098050283b|2026-11-18|longh|Task 118030: Đưa các api xử lý quy trình RFA về 1 API
+    .plans/PLAN-118030.md
+    libs/rfa/src/controllers/request/request.controller.ts
+    libs/rfa/src/controllers/request/request.validation.ts
+    libs/rfa/src/controllers/workflow-actions/workflow-actions.controller.ts
+    libs/rfa/src/controllers/workflow-actions/workflow-actions.validation.ts
+    libs/rfa/src/controllers/workflow/workflow.controller.ts
+    libs/rfa/src/controllers/workflow/workflow.validation.ts
+    libs/rfa/src/services/request/request.service.ts
+    libs/rfa/src/services/workflow/index.ts
+    libs/rfa/src/services/workflow/type.ts
+    libs/rfa/src/services/workflow/workflow-approve.service.ts
+    libs/rfa/src/services/workflow/workflow-approver-and-step.service.ts
+    libs/rfa/src/services/workflow/workflow-keep-decision.service.ts
+    libs/rfa/src/services/workflow/workflow-reject.service.ts
+    libs/rfa/src/services/workflow/workflow-request-support.service.ts
+    libs/rfa/src/services/workflow/workflow-request-to-change.service.ts
+    libs/rfa/src/services/workflow/workflow-return.service.ts
+    libs/rfa/src/services/workflow/workflow-sendemail.service.ts
+    libs/rfa/src/services/workflow/workflow-skip.service.ts
+    libs/rfa/src/services/workflow/workflow-start.service.ts
+c4ed6fc208|2026-11-18|longh|update
+    libs/rfa/src/services/workflow/workflow-request-support.service.ts
+    libs/rfa/src/services/workflow/workflow-request-to-change.service.ts
+    libs/rfa/src/services/workflow/workflow-return.service.ts
+    libs/rfa/src/services/workflow/workflow-sendemail.service.ts
+    libs/rfa/src/services/workflow/workflow-skip.service.ts
+7a1eb4579a|2026-11-19|longh|update
+    .plans/PLAN-118030.md
+adb5a3a2ee|2026-11-19|tienpt|bug 118171
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+a7da6ce6a2|2026-11-06|Phạm Trọng Tiến (Intern)|Merged PR 37482: task 117311
+    Dockerfile
+5244eef976|2026-11-20|Phạm Trọng Tiến (Intern)|Merged PR 38153: bug 118171
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+8fe658e44d|2026-11-18|Nguyễn Ích Sơn (DEV)|Merged PR 37974: [#118171] Bug 118171: Báo Cáo hoàn thành: Reload khi bấm gửi báo cáo số lượt...
+    .plans/PLAN-118171.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+7a835b29e2|2026-11-20|FX\thetv|Bug 118356: Rủi ro: Tạo thành công rủi ro bị mất quyền truy cập xem chi tiết PGV
+    .plans/PLAN-118356.md
+    libs/am/src/services/risk/risk.service.ts
+7e493601ff|2026-11-21|hadh|Bug 118397: Rủi ro: Nội dung Email thông báo Rủi ro hiển thị sai mergeField
+    libs/am/src/controllers/risk/risk.controller.ts
+    libs/am/src/controllers/risk/risk.validation.ts
+    libs/am/src/services/risk/mail-risk.service.ts
+3758740026|2026-11-21|hadh|Bug 118423: Hoàn thành PGV: Chủ động hoàn thành nhưng số Lần gửi báo cáo bị tăng lên
+    libs/am/src/services/assignment/assignment-active-complete.service.ts
+e696a6164a|2026-11-23|FX\thetv|Bug 118453: KHCV: Nội dung Email thông báo thiếu thông tin Danh sách thành viên
+    .plans/PLAN-118453.md
+    libs/am/src/services/plan/email/mail-plan.services.ts
+6fdc6fc110|2026-11-23|FX\thetv|Bug 118453: KHCV: Nội dung Email thông báo thiếu thông tin Danh sách thành viên
+    .plans/PLAN-118453.md
+    libs/am/src/services/plan/email/mail-plan.services.ts
+ac76d80761|2026-11-25|sonni|[#117328] Bug 117328: Từ chối báo cáo hoàn thành qua email: lưu ghi chú mới nhất và giữ xuống dòng
+    .plans/PLAN-117328.md
+    libs/am/src/services/report-complete/report-complete-automate.service.ts
+6a3022efe0|2026-11-26|hadh|Task 118623: UC04 - 01 - Cập nhật thiết lập gửi thông báo đến hạn / quá hạn
+    jobs/am-jobs/src/app/jobs/assignment-alert-schedule.ts
+    jobs/am-jobs/src/app/jobs/remind-assignment-deadline.ts
+    libs/am/src/consts/index.ts
+    libs/am/src/entities/assignment/assignment.entity.ts
+7b3eb2f4cd|2026-11-26|hadh|Task 118623: sửa theo review - cảnh báo quá hạn kiểm tra trực tiếp ngày gửi, thoát sớm
+    jobs/am-jobs/src/app/jobs/assignment-alert-schedule.ts
+f91b1591b0|2026-11-26|hadh|Task 118623: sửa theo review - giới hạn cận trên deadline cho truy vấn ứng viên cảnh báo đến hạn
+    jobs/am-jobs/src/app/jobs/assignment-alert-schedule.ts
+    jobs/am-jobs/src/app/jobs/remind-assignment-deadline.ts
+43f8092f74|2026-12-01|hadh|Bug 118984: Thong bao qua han PGV - gui ca phieu Chua thuc hien da qua han
+    jobs/am-jobs/src/app/jobs/remind-assignment-deadline.ts

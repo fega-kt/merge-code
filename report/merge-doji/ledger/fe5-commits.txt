@@ -1,0 +1,125 @@
+691fdba22d|2026-11-06|sonni|Bug 117333: Phê duyệt hoàn thành: Người dùng thao tác được đồng thời và ghi nhận nhiều kết quả cùng lúc
+    .plans/PLAN-117333.md
+    01.libs/03.am/src/commons/services/report-complete/report-complete.service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteApproval.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/04.ReportCompleteApproval3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/04.ReportCompleteApproval4.tsx
+934a35a06d|2026-11-09|sonni|Bug 117501: Thiết lập PGV: Lỗi UI trên màn hình nhỏ
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/02.AssignmentSettingModalNew.tsx
+0b08c7b5c9|2026-11-09|sonni|Bug 117500: Thiết lập PGV: Chưa có thông báo sau khi lưu thành công
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/02.AssignmentSettingModalNew.tsx
+10141284d0|2026-11-09|sonni|[#117493] Bug 117493: Thiết lập PGV: Không lưu được thay đổi thiết lập báo cáo (FE)
+    .plans/PLAN-117493.md
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+98bdab9f31|2026-11-09|sonni|[#117503] Bug 117503: Thiết lập PGV: Tab + Enter không hoạt động khi cấu hình radio button
+    .plans/PLAN-117503.md
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/03.CompleteReportSetting.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/04.AlertSetting.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/05.RadioCard.tsx
+c992d03df3|2026-11-09|sonni|Merge branch 'deploy/doji' into users/sonni/117503
+775f9d690d|2026-11-09|FX\thetv|Bug 117452: Doji - RFA - Tắt hiển thị hạn xử lý nhưng vẫn bắt nhập khi thêm mới
+    .plans/PLAN-doji-rfa-sla-add-step.md
+    01.libs/01.rfa/src/pages/09.workflow-stage/02.WorkflowStageConfig.tsx
+    01.libs/01.rfa/src/pages/09.workflow-stage/99.WorkflowStage.tsx
+e67a9d3fca|2026-11-10|tienpt|bug 117564
+    01.libs/01.core/src/components/attachment/modals/preview/Preview.tsx
+    01.libs/01.core/src/utils/preview-support.ts
+5e61762143|2026-11-10|sonni|Bug 117565: Email phê duyệt: Ghi chú khi phê duyệt/từ chối không lưu đúng định dạng xuống dòng
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/01.activity-log-item-field/01.ActivityLogItemFieldNormal.tsx
+284c3ebca1|2026-11-11|tienpt|fix cmt
+    01.libs/01.core/src/components/attachment/modals/preview/Preview.tsx
+2051794b39|2026-11-11|tienpt|sửa key i18n
+    01.libs/01.core/src/components/attachment/modals/preview/Preview.tsx
+cd54732bd1|2026-11-16|hadh|Bug 117932: Thiết lập cảnh báo: nút Khôi phục mặc định đang clear luôn thiết lập mặc định
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/00.AssignmentGeneralTabPane.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/02.AssignmentSettingModalNew.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/04.AlertSetting.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/assignment-alert-utils.ts
+83a94ee437|2026-11-18|sonni|[#118190] Bug 118190: Hoàn thành PGV: Chủ động hoàn thành ở tab Hoàn thành không có dữ liệu gì
+    .plans/PLAN-118190.md
+    01.libs/03.am/src/commons/services/assignments/assignment.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/01.ReportCompleteTabPane.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ActiveCompleteInfo.tsx
+6b865f3036|2026-11-18|sonni|[#118190] Bug 118190: Áp dụng hiển thị thông tin chủ động hoàn thành cho tab Hoàn thành kiểu 3 và kiểu 4
+    .plans/PLAN-118190.md
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/01.ReportCompleteTabPane3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/01.ReportCompleteTabPane4.tsx
+6c1d17f00d|2026-11-18|sonni|Revert "[#118190] Bug 118190: Áp dụng hiển thị thông tin chủ động hoàn thành cho tab Hoàn thành kiểu 3 và kiểu 4"
+    .plans/PLAN-118190.md
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/01.ReportCompleteTabPane3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/01.ReportCompleteTabPane4.tsx
+0c9eafa44f|2026-11-18|sonni|Revert "[#118190] Bug 118190: Hoàn thành PGV: Chủ động hoàn thành ở tab Hoàn thành không có dữ liệu gì"
+    .plans/PLAN-118190.md
+    01.libs/03.am/src/commons/services/assignments/assignment.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/01.ReportCompleteTabPane.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ActiveCompleteInfo.tsx
+241516462e|2026-11-18|sonni|[#118190] Bug 118190: Chủ động hoàn thành upload tệp vào thư mục AWI/<reportId> để hiện ở tab Hoàn thành
+    .plans/PLAN-118190.md
+    01.libs/03.am/src/commons/services/assignments/assignment-service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/03.ActiveCompleteModal.tsx
+dff73eced7|2026-11-18|sonni|[#118190] Bug 118190: Sinh reportId bằng crypto.getRandomValues thay vì Math.random
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/03.ActiveCompleteModal.tsx
+d855d69025|2026-11-18|FX\thetv|Bug 118214: Chung: Thông báo Preview file không thuộc định dạng hỗ trợ không hiển thị khi bấm lại
+    .plans/PLAN-118214.md
+    01.libs/01.core/src/components/attachment/modals/preview/Preview.tsx
+92173887cd|2026-11-18|longh|Task 118030: Đưa các api xử lý quy trình RFA về 1 API
+    .plans/PLAN-118030.md
+    01.libs/01.rfa/src/commons/components/WorkflowAction/WorkflowActionModal.tsx
+    01.libs/01.rfa/src/commons/services/request/request-service.ts
+    01.libs/01.rfa/src/commons/services/workflow-actions/workflow-actions-service.ts
+    01.libs/01.rfa/src/commons/services/workflow/workflow-service.ts
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/00.RFADetail.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/00.RFADetailOldVersion.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/05.modals/stamp-modal/StampModal.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/digital-sign/DigitalSignModal.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+    01.libs/01.rfa/src/pages/01.rfa/03.rfa-mobile-detail/00.RFAMobileDetail.tsx
+    01.libs/01.rfa/src/pages/01.rfa/03.rfa-mobile-detail/03.ButtonAction.tsx
+e4dcfba632|2026-11-20|FX\thetv|Bug 118341: KHCV: Tab Kế hoạch lỗi trắng trang khi truy cập tab Kế hoạch
+    .plans/PLAN-118341.md
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/05.PlanTab/02.PlanTaskCard.tsx
+4531dfe0f1|2026-11-20|FX\thetv|Bug 118341: KHCV: Tab Kế hoạch lỗi trắng trang khi truy cập tab Kế hoạch
+    .plans/PLAN-118341.md
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/05.PlanTab/02.PlanTaskCard.tsx
+873edcb355|2026-11-20|FX\thetv|Bug 118328: Chi tiết PGV: Lỗi giao diện text tràn ra ngoài nút chức năng
+    .plans/PLAN-118328.md
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/01.ActionBar.tsx
+22b9bb798d|2026-11-21|hadh|Bug 118397: Rủi ro: Nội dung Email thông báo Rủi ro hiển thị sai mergeField
+    01.libs/03.am/src/commons/services/risk/risk.service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/07.RiskTab/04.RiskModalNew.tsx
+63fc1f3698|2026-11-21|hadh|fix: Rủi ro: bấm thông báo khi không có quyền xem PGV bị dẫn sai link
+    01.libs/03.am/src/pages/protected/00.layouts/01.header/Header.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+ab58fdec81|2026-11-23|FX\thetv|Bug 118458: Chi tiết PGV: Cập nhật gửi email thông báo lỗi giao diện
+    .plans/PLAN-118458.md
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentUpdateEmailModal.module.scss
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentUpdateEmailModal.tsx
+8c5a439f64|2026-11-26|Trần Quốc Đạt|Bug 118650: Màn hình danh sách: Khi mở phiếu rồi đóng vào thì mất order
+    .plans/PLAN-118650.md
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/01.AssignmentListView.tsx
+2aa66a51a6|2026-11-26|hadh|Task 118623: UC04 - 01 - Cập nhật thiết lập gửi thông báo đến hạn / quá hạn
+    .plans/PLAN-118623.md
+    01.libs/03.am/src/commons/services/assignments/assignment.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.AssignmentDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/00.AssignmentGeneralTabPane.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/02.AssignmentSettingModalNew.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/04.AlertSetting.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/assignment-alert-utils.ts
+6e4a1070c4|2026-11-26|hadh|Task 118623: sửa theo review - key i18n placeholder riêng cho ô Gửi trước hạn xử lý (n), bỏ trùng ngày gửi bằng so phần tử cuối
+    .plans/PLAN-118623.md
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/04.AlertSetting.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/20.assignment-setting/assignment-alert-utils.ts
+eb39b41d40|2026-11-30|hadh|Task 118623: cap nhat trang thai plan sau khi merge
+    .plans/PLAN-118623.md
+3d4c489252|2026-11-30|Trần Quốc Đạt|Bug 118757: Màn hình danh sách: khi mở phiếu ở trang 2 rồi đóng thì danh sách bị hiển thị danh sách ở trang 1
+    .plans/PLAN-118757.md
+    01.libs/03.am/src/pages/protected/01.assignment/02.assignment-list-view/01.AssignmentListView.tsx
+0c1a85b0d4|2026-11-30|Trần Quốc Đạt|Bug 118757: Màn hình danh sách: khi mở phiếu ở trang 2 rồi đóng thì danh sách bị hiển thị danh sách ở trang 1
+    .plans/PLAN-118757.md
+f9bf20018a|2026-12-03|hadh|Bug 119098: Báo cáo hoàn thành: Căn chỉnh lại cột ở danh sách báo cáo
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/08.HistoryWorkResultTable.tsx
+b4e20bfe00|2026-12-03|hadh|Bug 119099: TMS: Báo cáo hoàn thành: chỉnh lại UI mục kết quả thực hiện
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/02.ReportWorkResult.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/08.ReportCompleteTab3/05.ReportWorkResult3.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/05.ReportWorkResult4.tsx

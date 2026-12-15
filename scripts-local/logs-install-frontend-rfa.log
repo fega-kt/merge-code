@@ -1,0 +1,33 @@
+➤ YN0000: · Yarn 4.1.1
+➤ YN0000: ┌ Resolution step
+➤ YN0000: └ Completed in 0s 888ms
+➤ YN0000: ┌ Post-resolution validation
+➤ YN0002: │ @ngo/workspace@workspace:. doesn't provide monaco-editor (p8966f), requested by @monaco-editor/react.
+➤ YN0002: │ @ngo/workspace@workspace:. doesn't provide postcss (p9f302), requested by postcss-nested.
+➤ YN0002: │ @ngo/workspace@workspace:. doesn't provide postcss (pa4da4), requested by autoprefixer.
+➤ YN0002: │ @ngo/workspace@workspace:. doesn't provide prop-types (p8146e), requested by recharts.
+➤ YN0002: │ @ngo/workspace@workspace:. doesn't provide scheduler (pb1abb), requested by react-tracked.
+➤ YN0086: │ Some peer dependencies are incorrectly met; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
+➤ YN0000: └ Completed
+➤ YN0000: ┌ Fetch step
+➤ YN0013: │ A package was added to the project (+ 4.66 MiB).
+➤ YN0000: └ Completed in 11s 12ms
+➤ YN0000: ┌ Link step
+➤ YN0007: │ @ngo/main@workspace:02.apps/01.main must be built because it never has been before or the last one failed
+➤ YN0007: │ @pnp/sp@npm:3.20.1 must be built because it never has been before or the last one failed
+➤ YN0007: │ @fortawesome/fontawesome-common-types@npm:6.5.1 must be built because it never has been before or the last one failed
+➤ YN0007: │ canvas@npm:2.11.2 must be built because it never has been before or the last one failed
+➤ YN0007: │ esbuild@npm:0.18.20 must be built because it never has been before or the last one failed
+➤ YN0007: │ @parcel/watcher@npm:2.0.4 must be built because it never has been before or the last one failed
+➤ YN0007: │ core-js@npm:2.6.12 must be built because it never has been before or the last one failed
+➤ YN0007: │ core-js@npm:3.34.0 must be built because it never has been before or the last one failed
+➤ YN0009: │ canvas@npm:2.11.2 couldn't be built successfully (exit code 1, logs can be found here: C:\Users\admin\AppData\Local\Temp\xfs-695961bc\build.log)
+➤ YN0007: │ @fortawesome/fontawesome-svg-core@npm:6.5.1 must be built because it never has been before or the last one failed
+➤ YN0007: │ @fortawesome/free-regular-svg-icons@npm:6.5.1 must be built because it never has been before or the last one failed
+➤ YN0007: │ @fortawesome/free-solid-svg-icons@npm:6.5.1 must be built because it never has been before or the last one failed
+➤ YN0007: │ fanxipan-cli@npm:1.0.22 must be built because it never has been before or the last one failed
+➤ YN0007: │ x-data-spreadsheet@npm:1.1.9 must be built because it never has been before or the last one failed
+➤ YN0007: │ nx@npm:15.9.7 [077c0] must be built because it never has been before or the last one failed
+➤ YN0007: │ @ngo/workspace@workspace:. must be built because it never has been before or the last one failed
+➤ YN0000: └ Completed in 18m 36s
+➤ YN0000: · Done with warnings in 18m 48s

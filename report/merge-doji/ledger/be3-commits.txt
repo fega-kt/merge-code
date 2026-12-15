@@ -1,0 +1,172 @@
+0c69b364c8|2025-12-10|Lê Hồng Quân|refactor
+    libs/00.core-service/src/services/principal/principal.dal.ts
+fb7dfe5c33|2025-12-15|PhamVietHoang|Bug 104127: Room web - Lỗi sau khi ấn button [Thêm mới] tại màn Phân quyền phòng họp báo lỗi
+    libs/00.core-service/src/services/user/user.service.ts
+    libs/00.core/src/controllers/user/user.controller.ts
+    package.json
+342e4b6fa3|2026-08-05|DESKTOP-69TRINU\MinhHieu|update domain api Doji SIT
+    .docker/docker-compose.doji.yml
+4f85499050|2026-08-05|DESKTOP-69TRINU\MinhHieu|update domain api Doji SIT
+    .docker/docker-compose.doji.yml
+f81edb6abc|2026-10-30|sonni|docs: add PLAN-116757 mail báo cáo hoàn thành cho người giao
+    .plans/PLAN-116757.md
+9cd3b1ebbf|2026-10-30|sonni|Task 116757: Cập nhật email Báo cáo hoàn thành cho Người giao
+    libs/am/src/consts/index.ts
+    libs/am/src/services/assignment-work-item/assignment-work-item-mail-support.service.ts
+3af68b1792|2026-11-02|sonni|docs: add PLAN-116757 mail báo cáo hoàn thành cho người giao
+    .plans/PLAN-116757.md
+416f8d89e5|2026-10-30|sonni|Task 116757: Cập nhật email Báo cáo hoàn thành cho Người giao
+    libs/am/src/consts/index.ts
+    libs/am/src/services/assignment-work-item/assignment-work-item-mail-support.service.ts
+99f4e7e37d|2026-11-02|FX\thetv|Cập nhật cho màn hình Phiếu giao việc đã giao (Chủ thể giao việc)
+    .plans/PLAN-phieu-giao-viec-da-giao.md
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/services/assignment/list/assignment-list.service.ts
+    package.json
+67cd458294|2026-11-02|FX\thetv|Bổ sung theo comment
+    .plans/PLAN-phieu-giao-viec-da-giao.md
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/services/assignment/list/assignment-list.service.ts
+3eda738fdd|2026-11-02|Trần Văn Thế (DEV)|Merge pull request 37247 from thetv/116762/deploy/doji into deploy/doji
+    .plans/PLAN-phieu-giao-viec-da-giao.md
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/services/assignment/list/assignment-list.service.ts
+3c8c6d4f55|2026-11-02|FX\thetv|Bổ sung - view phiếu giao việc do tôi quản lý
+    .azure-pipelines/azure-pipelines.claude.yml
+    .plans/PLAN-phieu-don-vi.md
+    libs/am/src/consts/index.ts
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/services/assignment/list/assignment-list.service.ts
+0afd68b139|2026-11-02|Trần Văn Thế (DEV)|Merge pull request 37256 from thetv/116763/deploy/doji into deploy/doji
+    .azure-pipelines/azure-pipelines.claude.yml
+    .plans/PLAN-phieu-don-vi.md
+    libs/am/src/consts/index.ts
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/services/assignment/list/assignment-list.service.ts
+9e874f4b35|2026-11-02|sonni|save để deploy test power automate
+    libs/am/src/consts/index.ts
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+    libs/am/src/controllers/report-complete/report-complete.validation.ts
+    libs/am/src/services/assignment-work-item/assignment-work-item-mail-support.service.ts
+    libs/am/src/services/index.ts
+    libs/am/src/services/report-complete/report-complete-automate-link.service.ts
+    libs/am/src/services/report-complete/report-complete-automate.service.ts
+    libs/am/src/services/report-complete/report-complete.service.ts
+b3e2e7f957|2026-11-02|sonni|Merge branch 'deploy/dojisit' into users/sonni/116759-task
+26f6100864|2026-11-02|sonni|revert hard code
+    libs/am/src/services/report-complete/report-complete-automate-link.service.ts
+    libs/am/src/services/report-complete/report-complete-automate.service.ts
+8304ee51de|2026-11-02|sonni|thêm PLAN và bỏ deadline ở reject
+    .plans/PLAN-116759.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+    libs/am/src/controllers/report-complete/report-complete.validation.ts
+    libs/am/src/services/report-complete/report-complete-automate.service.ts
+58631625e7|2026-11-02|sonni|resolve comment
+    .plans/PLAN-116759.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+    libs/am/src/services/assignment-work-item/assignment-work-item-mail-support.service.ts
+    libs/am/src/services/report-complete/report-complete-automate-link.service.ts
+    libs/am/src/services/report-complete/report-complete-automate.service.ts
+e9c53b965a|2026-11-03|sonni|Task 116965: UC05-01-Chức năng hoàn thành phiếu cho người giao việc
+    .plans/PLAN-116965.md
+    libs/am/src/consts/index.ts
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/services/assignment/assignment-active-complete.service.ts
+    libs/am/src/services/index.ts
+    libs/am/src/services/report-complete/report-complete.service.ts
+694392f283|2026-11-03|sonni|resolve comment
+    .plans/PLAN-116965.md
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/controllers/assignment/assignment.validation.ts
+    libs/am/src/services/assignment/assignment-active-complete.service.ts
+    libs/am/src/services/assignment/assignment.service.ts
+76be5bd918|2026-11-03|Trần Quốc Đạt|Task 116764: UC03 - Bổ sung đếm số lượt báo cáo hoàn thành
+    .plans/PLAN-116764.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+    libs/am/src/entities/report-complete/report-complete.entity.ts
+    libs/am/src/services/assignment/list/assignment-list-v3.service.ts
+    libs/am/src/services/assignment/list/assignment-list.service.ts
+    libs/am/src/services/report-complete/report-complete.service.ts
+    libs/am/src/services/report-complete/report-send-round.ts
+    libs/am/src/services/report-complete/report-submit-count.ts
+9bab4d6c90|2026-11-03|Trần Quốc Đạt|Task 116764: UC03 - Bổ sung đếm số lượt báo cáo hoàn thành
+    .plans/PLAN-116764.md
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+    libs/am/src/services/report-complete/report-complete.service.ts
+    libs/am/src/services/report-complete/report-send-round.ts
+eb661388cf|2026-11-03|Trần Quốc Đạt|Task 116764: UC03 - Bổ sung đếm số lượt báo cáo hoàn thành
+    libs/am/src/services/report-complete/report-complete.service.ts
+0e90270e43|2026-11-03|sonni|Task 116966: UC05-02: Chức năng Thiết lập PGV - Thêm tùy chỉnh tự động hoàn thành khi gửi báo cáo hoàn thành trên phiếu giao việc
+    .plans/PLAN-116966.md
+    libs/am/src/entities/assignment/assignment.entity.ts
+536c5b5dce|2026-11-04|sonni|Task 116759: Phê duyệt/Từ chối Báo cáo hoàn thành từ email
+    .plans/PLAN-116759.md
+    libs/am/src/consts/index.ts
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+    libs/am/src/controllers/report-complete/report-complete.validation.ts
+    libs/am/src/services/assignment-work-item/assignment-work-item-mail-support.service.ts
+    libs/am/src/services/index.ts
+    libs/am/src/services/report-complete/report-complete-automate-link.service.ts
+    libs/am/src/services/report-complete/report-complete-automate.service.ts
+    libs/am/src/services/report-complete/report-complete-flow.service.ts
+bfe663a51f|2026-11-04|sonni|[#117108]
+    .plans/PLAN-117108.md
+    libs/am/src/consts/index.ts
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+    libs/am/src/services/assignment-work-item/assignment-work-item-mail-support.service.ts
+    libs/am/src/services/index.ts
+    libs/am/src/services/report-complete/report-complete-auto-approve.service.ts
+4bc8c98b29|2026-11-04|sonni|resolve comment
+    .plans/PLAN-117108.md
+    libs/am/src/services/report-complete/report-complete-auto-approve.service.ts
+c1f992fd3b|2026-11-04|sonni|[#116766]
+    .plans/PLAN-116766.md
+    libs/am/src/controllers/plan/plan.controller.ts
+    libs/am/src/controllers/plan/plan.validation.ts
+    libs/am/src/entities/notification/notification.entity.ts
+    libs/am/src/services/email/index.ts
+    libs/am/src/services/plan/email/mail-plan.services.ts
+    libs/am/src/services/plan/plan.service.ts
+0187f0ab97|2026-11-05|sonni|resolve comment
+    .plans/PLAN-116766.md
+    libs/am/src/controllers/plan/plan.controller.ts
+    libs/am/src/services/plan/email/mail-plan.services.ts
+830fcd2939|2026-11-05|sonni|Task 117054: UC04 - 01 - Thêm tùy chỉnh thiết lập cảnh báo phiếu giao việc đến/quá hạn
+    .plans/PLAN-117054.md
+    jobs/am-jobs/project.json
+    jobs/am-jobs/src/app/jobs/assignment-alert-schedule.ts
+    jobs/am-jobs/src/app/jobs/remind-assignment-deadline.ts
+    libs/am/src/entities/assignment/assignment.entity.ts
+3a79145369|2026-11-05|sonni|resolve comment
+    .plans/PLAN-117054.md
+    jobs/am-jobs/src/app/jobs/remind-assignment-deadline.ts
+aeff4e6813|2026-11-05|sonni|[#117153] Gửi email + thông báo khi tạo mới/chỉnh sửa Rủi ro & Vấn đề phát sinh (BE)
+    .plans/PLAN-117153.md
+    libs/am/src/controllers/risk/risk.controller.ts
+    libs/am/src/controllers/risk/risk.validation.ts
+    libs/am/src/entities/notification/notification.entity.ts
+    libs/am/src/services/email/index.ts
+    libs/am/src/services/index.ts
+    libs/am/src/services/risk/index.ts
+    libs/am/src/services/risk/mail-risk.service.ts
+7faac42b44|2026-11-05|sonni|resolve comment
+    .plans/PLAN-117153.md
+    libs/am/src/services/risk/mail-risk.service.ts
+558358c074|2026-11-05|sonni|resolve comment
+    .plans/PLAN-117153.md
+    libs/am/src/services/risk/mail-risk.service.ts
+888a034f4b|2026-11-05|sonni|Task 117160: UC06 03 - Cập nhật gửi email thông báo khi chỉnh sửa Phiếu giao việc
+    .plans/PLAN-117160.md
+    libs/am/src/controllers/assignment/assignment.controller.ts
+    libs/am/src/controllers/assignment/assignment.validation.ts
+    libs/am/src/services/assignment/assignment.service.ts
+    libs/am/src/services/assignment/email/assignment-mail-support.service.ts
+3fee6b8a51|2026-11-06|sonni|[#117326]
+    .plans/PLAN-117326.md
+    libs/am/src/consts/index.ts
+    libs/am/src/controllers/report-complete/report-complete.controller.ts
+    libs/am/src/services/assignment-work-item/assignment-work-item-mail-support.service.ts
+    libs/am/src/services/index.ts
+    libs/am/src/services/report-complete/report-complete-attachment-link.service.ts
+    libs/am/src/services/report-complete/report-complete-automate.service.ts
+    libs/am/src/services/report-complete/report-complete.service.ts

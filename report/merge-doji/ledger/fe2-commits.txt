@@ -1,0 +1,132 @@
+6aa4ee8806|2025-02-18|MINH HIEU|Ticket 90082: DOJI - TMS - lỗi giao diện khi hover nút báo cáo hoàn thành bị mất text / và đổi text rating
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/MemberRate.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/WorkRate.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/06.WorkRate4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/07.MemberRate4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/ReportComplete4.module.scss
+d358d11f7a|2025-02-18|MINH HIEU|update PR
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteCreateModal.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteDraft.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/02.ReportCompleteCreateModal4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/03.ReportCompleteDraft4.tsx
+eb8ef9ef2b|2025-02-18|MINH HIEU|update PR
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/03.ProgressTab/ProgressReportModal.tsx
+15f6c58d0e|2025-02-18|MINH HIEU|Ticket 85864: DOJI: lỗi import excel phòng ban sơ đồ tổ chức
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/01.OrgChart.tsx
+    01.libs/01.rfa/src/pages/06.setting/01.org-chart/02.OrgChartImportExcel.tsx
+    01.libs/02.dms/src/pages/protected/99.settings/02.org-chart/02.OrgChartImportExcel.tsx
+    01.libs/03.am/src/pages/protected/99.settings/03.org-chart/02.OrgChartImportExcel.tsx
+852c132631|2025-02-19|hoangnt|Ticket 88466: DOJI Office - Thêm setting thay nền cho đồng hồ chạy thời gian
+    01.libs/03.am/src/commons/am-icon/am-icons.tsx
+    01.libs/03.am/src/commons/components/full-modal/01.DueDateRender.tsx
+    01.libs/03.am/src/commons/components/full-modal/full-modal.module.scss
+0935f95eeb|2025-02-25|hoangnt|Ticket 86857: DOJI - Office - Bổ sung thêm các cột thông tin trong các báo cáo
+    01.libs/03.am/src/pages/protected/04.report/01.assignments/00.AssginmentListReportNew/01.AssignmentReportListNew.tsx
+    01.libs/03.am/src/pages/protected/04.report/01.assignments/01.AssginmentListReport/01.AssignmentReportList.tsx
+722a1644c4|2025-03-13|hadh|update
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+    02.apps/01.main/package.json
+    package.json
+5449cb39f0|2025-03-13|hadh|update home
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+eb4d1f47bc|2025-03-13|hadh|update home
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+da65485400|2025-03-13|hadh|Ticket 90731: DOJI Office - Thêm logic update form TMS
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.GeneralTabDetail.tsx
+47a8a1376c|2025-03-13|hadh|update Home
+    01.libs/04.home/src/pages/protected/03.HomeContentOption2/ContentOption2.tsx
+f38ccc2aca|2025-03-14|hadh|Ticket 90728: DOJI Office - Thêm một field check box trên PGV để cho phép / không cho phép Chủ trì thay đổi người phối hợp
+    01.libs/03.am/src/commons/services/assignments/assignment.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/02.brief-tab/01.BriefAndTabs.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/03.GeneralTabForce.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.GeneralTabDetail.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/06.form-validator/01.FormValidator.tsx
+a6410368ff|2025-03-14|hadh|Ticket 90732: DOJI Office - Thêm option chọn tắt nhận email thông báo từ hệ thống vào tùy chỉnh thời gian nhận thông báo
+    01.libs/01.core/src/components/notification-limits/NotificationLimitsModal.tsx
+    01.libs/01.core/src/services/user/user.ts
+e0a33fd033|2025-03-14|hadh|Ticket 90849: Điều chỉnh cho phép người tạo/người giao việc được tạo KHCV
+    01.libs/03.am/src/commons/misc/const.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/05.PlanTab/02.PlanTaskCard.tsx
+5cb6bdc999|2025-03-15|hoangnt|Ticket 90736: DOJI Office - Thêm tính năng recall phê duyệt
+    01.libs/01.core/src/components/notification/entity/notification-rfa.ts
+    01.libs/01.rfa/src/commons/services/workflow-actions/workflow-actions-service.ts
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/RFADetailButtons.tsx
+    01.libs/01.rfa/src/pages/06.setting/05.users/02.UserDetail.tsx
+    02.apps/01.main/package.json
+    package.json
+dbc0a4c220|2025-03-15|hoangnt|Ticket 90103: DOJI OFFICE_Điều chỉnh phần báo cáo hoàn thành
+    01.libs/03.am/src/commons/services/report-complete/report-complete.entity.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteApproval.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteCreateModal.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.ReportCompleteTab/ReportCompleteDraft.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/02.ReportCompleteCreateModal4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/03.ReportCompleteDraft4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/04.ReportCompleteApproval4.tsx
+ce19e9dcd6|2025-03-17|hoangnt|Ticket 90103: DOJI OFFICE_Điều chỉnh phần báo cáo hoàn thành
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/04.ReportCompleteApproval4.tsx
+00a66dda77|2025-03-17|hadh|Ticket 90729: DOJI office - Thêm tính năng hoàn thành công việc nhanh
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/01.ReportCompleteTabPane4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/FastCompleted.tsx
+dedc45757c|2025-03-18|hadh|Ticket 90731: DOJI Office - Thêm logic update form TMS
+    01.libs/01.core/src/contexts/prepare/prepare-settings.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.GeneralTabDetail.tsx
+b8cb802f5e|2025-03-18|hadh|Ticket 90732: DOJI Office - Thêm option chọn tắt nhận email thông báo từ hệ thống vào tùy chỉnh thời gian nhận thông báo
+    01.libs/01.core/src/components/notification-limits/NotificationLimitsModal.tsx
+c730e04311|2025-03-18|hoangnt|xoá comment
+    01.libs/01.core/src/components/notification/entity/notification-rfa.ts
+b24abc6849|2025-03-18|hadh|Ticket 90728: DOJI Office - Thêm một field check box trên PGV để cho phép / không cho phép Chủ trì thay đổi người phối hợp
+    01.libs/03.am/src/commons/services/assignments/assignment-service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/01.ActionBar.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/01.action-bar/02.BtnDisplayConditions.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/02.brief-tab/01.BriefAndTabs.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/02.brief-tab/02.ModalEditRoles.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/03.GeneralTabForce.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.GeneralTabDetail.tsx
+441b3c3e16|2025-03-19|hadh|update giao diện pgv
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/04.GeneralTabDetail.tsx
+92f09b72cd|2025-03-19|hoangnt|lỗi xuất excel báo cáo
+    01.libs/03.am/src/commons/components/full-modal/01.DueDateRender.tsx
+    01.libs/03.am/src/pages/protected/04.report/01.assignments/00.AssginmentListReportNew/01.AssignmentReportListNew.tsx
+12dd5db5b1|2025-03-19|hadh|Ticket 90729: DOJI office - Thêm tính năng hoàn thành công việc nhanh
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/01.ActivityLogDetailPanel.tsx
+    01.libs/03.am/src/commons/components/activity/01.activity-log-detail-panel/02.activity-log-list-item-fields-based-on-action/33.UpdatePerformerAndAssociatedWithField.tsx
+    01.libs/03.am/src/commons/services/activity-log/activity-log.service.ts
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/02.brief-tab/02.ModalEditRoles.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/FastCompleted.tsx
+818e868f10|2025-03-19|hoangnt|lỗi cột ngầy bắt đầu ko có background
+    01.libs/03.am/src/pages/protected/04.report/01.assignments/00.AssginmentListReportNew/01.AssignmentReportListNew.tsx
+d71f3b6e85|2025-03-19|hoangnt|thêm trường joblevel khi xuất excel
+    01.libs/01.rfa/src/pages/06.setting/05.users/03.ImportExcelModal.tsx
+8d5eb21901|2025-03-21|haihm|update mobile doji
+    01.libs/01.core/src/components/TinyMCE.tsx
+    01.libs/01.core/src/components/tinymce.module.scss
+    01.libs/01.rfa/src/pages/01.rfa/03.rfa-mobile-detail/00.RFAMobileDetail.tsx
+    01.libs/01.rfa/src/pages/01.rfa/03.rfa-mobile-detail/03.ButtonAction.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/01.ReportCompleteTabPane4.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/01.assignment-detail/05.tab-panes/09.ReportCompleteTab4/FastCompleted.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/99.assignment-mobile/00.AssignmentDetailMobile.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/99.assignment-mobile/01.assignment-general-tab/01.AssignmentGeneralTab.tsx
+    01.libs/03.am/src/pages/protected/01.assignment/99.assignment-mobile/01.assignment-general-tab/01.assignment-general-tab.module.scss
+    01.libs/03.am/src/pages/protected/01.assignment/99.assignment-mobile/assignment-mobile.module.scss
+cca9742e52|2025-03-21|hoangnt|thêm modal xác nhận phê duyệt lại
+    01.libs/01.core/src/contexts/prepare/prepare-settings.ts
+    01.libs/01.rfa/src/commons/services/workflow-actions/workflow-actions-service.ts
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/05.modals/RFARecallModal.tsx
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+cb12e4ea55|2025-03-21|hoangnt|update
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+    01.libs/03.am/src/pages/protected/04.report/01.assignments/00.AssginmentListReportNew/01.AssignmentReportListNew.tsx
+1c0702e96f|2025-03-24|hoangnt|lỗi xuất excel sai trường phần trăm
+    01.libs/03.am/src/pages/protected/04.report/01.assignments/00.AssginmentListReportNew/01.AssignmentReportListNew.tsx
+a5e675606a|2025-03-24|hoangnt|lỗi recall
+    01.libs/01.rfa/src/pages/01.rfa/01.rfa-detail-new/rfa-action-bar/ActionBar.tsx
+1513dd1254|2025-03-25|hoangnt|lỗi recall
+    01.libs/01.rfa/src/pages/01.rfa/03.rfa-mobile-detail/00.RFAMobileDetail.tsx
+    01.libs/01.rfa/src/pages/01.rfa/03.rfa-mobile-detail/03.ButtonAction.tsx
+1bfb1df90f|2025-04-03|Hoàng Kim Thái (DEV)|Merged PR 18341: pick code v35
+    01.libs/03.am/src/pages/protected/02.plan/02.plan-detail-v2/tabs/TabBryntumGantt.tsx
+    01.libs/03.am/src/pages/protected/02.plan/02.plan-detail/01.kanban-view/01.TMSPlanDetail.tsx
+    01.libs/03.am/src/pages/protected/02.plan/02.plan-detail/01.kanban-view/PlanDetailInfomationModal.tsx
+    01.libs/03.am/src/pages/protected/02.plan/11.plan-task-detail/06.ProgressCard.tsx
+    01.libs/03.am/src/pages/protected/02.plan/11.plan-task-detail/UpdateProgressMobile.tsx
