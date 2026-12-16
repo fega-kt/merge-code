@@ -1,0 +1,13 @@
+{
+  "name": "migrate-doji",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Migrate data Doji len v3.0.2 (chay 1 lenh, khong can sua file)",
+  "scripts": {
+    "migrate": "node migrate-doji.js",
+    "dry-run": "node migrate-doji.js --dry-run"
+  },
+  "dependencies": {
+    "mongodb": "^6.10.0"
+  }
+}
