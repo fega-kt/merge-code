@@ -1,6 +1,6 @@
 # Migrate `workshift` cho Doji lên v3.0.2
 
-Checklist chung: [../CHECKLIST-CONFIG-DOJI-V3.0.1.md](../CHECKLIST-CONFIG-DOJI-V3.0.1.md) (mục 3, STT 17 và 95).
+Checklist chung: [CHECKLIST-CONFIG-DOJI-V3.0.1.md](CHECKLIST-CONFIG-DOJI-V3.0.1.md) (mục 3, STT 17 và 95).
 
 > Bước này đã nằm trong script chạy tự động [migrate/README.md](migrate/README.md); file này giữ lại để giải thích lý do và kết quả.
 

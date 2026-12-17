@@ -3,7 +3,7 @@
 > Viết theo đúng 8 dòng của `plan.text`. Nhân lực: 1 người + AI. Mốc đã biết: 11/12/2026 (hôm nay 07/12).
 > Kế hoạch để duyệt, chưa chạy gì trên repo. Số liệu cũ lấy từ các `BAO-CAO-*` và `PLAN-*` có sẵn, chưa đo lại.
 > **Đã chốt:** nền là branch `v3.0.1` (các repo v4). Doji (`deploy/doji`, v35) là khách đầu tiên. Đích là một bản chạy chung, khách chỉ khác ở cấu hình.
-> Lưu ý: nhiều số liệu cũ (`FEATURES-V35-VS-V4.md`, `PLAN-DOJI-UPGRADE.md`) đo với `v2.0.16`. Chỉ các báo cáo `BAO-CAO-*-V3-V4` đo với `v3.0.1`. Số `v2.0.16` phải đo lại trước khi dùng.
+> Lưu ý: nhiều số liệu cũ (`FEATURES-V35-VS-V4.md`, `doji/PLAN-DOJI-UPGRADE.md`) đo với `v2.0.16`. Chỉ các báo cáo `BAO-CAO-*-V3-V4` đo với `v3.0.1`. Số `v2.0.16` phải đo lại trước khi dùng.
 
 ## 0. Nguyên tắc
 

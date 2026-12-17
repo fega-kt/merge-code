@@ -9,7 +9,7 @@
 ## 0. Điều kiện trước khi test
 
 - [ ] Đã chạy migrate trên DB cần test (xem `CHECKLIST-CONFIG-DOJI-V3.0.1.md` mục 3): `workshift`, `groups` (description, unsignedName, `app`), `requests` (currentHandler, processedBy), `listing-configs` (2 script), email `TASK_REVOKE`.
-- [ ] Đã seed AppSetting (checklist mục 2) và đổi các key site cũ (`doji/migrate/DANH-MUC-CAN-SUA-SITE-URL.md`).
+- [ ] Đã seed AppSetting (checklist mục 2) và đổi các key site cũ (`migrate/DANH-MUC-CAN-SUA-SITE-URL.md`).
 - [ ] Đã build và chạy được `backend-core`, `backend-rfa`, `frontend-rfa`, `frontend-admin`. Tài khoản test: người trình, người duyệt, quản trị hệ thống, quản trị RFA.
 
 ## 1. Danh sách tờ trình (P1): dễ lệch nhất sau merge

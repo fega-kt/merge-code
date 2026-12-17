@@ -9,7 +9,7 @@
 ## 1. Cái này đơn giản hơn kế hoạch cũ ở đâu
 
 - Chỉ một cặp so sánh: Doji (khách) với v2.0.16 (version mới). Không có bước gộp nhóm.
-- **Phân tích đã có sẵn:** `FEATURES-V35-VS-V4.md` (611 mục: Mới 286 / Bỏ 109 / Cập nhật 216), `report/deep/`, `report/inventory/`, `PLAN-DOJI-UPGRADE.md`, `MERGE-EXECUTION-PLAN.md`, `MERGE-TEST-MIGRATE-RISK.md`. Đây là Track 2 đã làm gần đủ phần phân tích, chưa chạy phần thực thi.
+- **Phân tích đã có sẵn:** `FEATURES-V35-VS-V4.md` (611 mục: Mới 286 / Bỏ 109 / Cập nhật 216), `report/deep/`, `report/inventory/`, `doji/PLAN-DOJI-UPGRADE.md`, `MERGE-EXECUTION-PLAN.md`, `MERGE-TEST-MIGRATE-RISK.md`. Đây là Track 2 đã làm gần đủ phần phân tích, chưa chạy phần thực thi.
 - "Version mới" = v2.0.16, "khách" = Doji, nên "có ở khách không có ở mới" = tùy biến Doji mất ở v4, "có ở mới không có ở khách" = tính năng v4 thêm.
 
 **Lưu ý về chữ "merge":** v4 đã đổi kiến trúc (tách API core/rfa, `@ngo/core` private, 7 repo thay vì 2). `git merge` thẳng sẽ ra rất nhiều conflict và dễ giữ nhầm bản cũ. Nên "merge" ở đây là **gộp theo chức năng**: lấy v2.0.16 làm nền, đưa từng điểm của Doji lên, mỗi điểm một commit. Kết quả vẫn là một version chứa cả hai.

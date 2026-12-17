@@ -6,7 +6,7 @@ Viết cho: nhóm kỹ thuật + PM chốt phạm vi merge. Ngày đo: 2026-12-1
 - Bản Phú Long (V4.PL.0): `origin/V4.PL.0`.
 - Phạm vi: core + rfa (am/dms/tvtl/dataroom/intranet bỏ).
 - Cách so: (A) theo commit (`git log v3.0.2..V4.PL.0`, đọc diff từng commit) và (B) theo code (từng hàm/logic ở file V4.PL.0 đổi; với file conflict so thêm phần v3.0.2 đã đổi cùng vùng kể từ merge-base). Dùng `git cherry` / `merge-tree` để biết "V4.PL.0 thực sự thêm gì lên trên v3.0.2".
-- Chi tiết từng hàm, từng vùng conflict: phụ lục A (core), B (backend-rfa), C (frontend-rfa) trong [report/PL-v3.0.2/](report/PL-v3.0.2/).
+- Chi tiết từng hàm, từng vùng conflict: phụ lục A (core), B (backend-rfa), C (frontend-rfa) trong [report/PL-v3.0.2/](../report/PL-v3.0.2/).
 - Chưa chạy build/tsc/test. Mọi mục ghi "chưa xác minh" là suy từ đọc code.
 
 ---

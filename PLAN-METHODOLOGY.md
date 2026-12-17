@@ -1,6 +1,6 @@
 # Phương pháp luận merge code (tổng hợp từ repo)
 
-> Tổng hợp từ: `note.txt`, `PLAN.md`, `PLAN-DIFFICULTIES.md`, `PLAN-MERGE.md`, `PLAN-AUTOTEST.md`, `PLAN-DOJI-UPGRADE.md`, `MERGE-TEST-MIGRATE-RISK.md`, `MERGE-EXECUTION-PLAN.md`, `FEATURES-V35-VS-V4.md`, skill `compare-customer-vs-release`, thư mục `report/deep/`.
+> Tổng hợp từ: `note.txt`, `PLAN.md`, `PLAN-DIFFICULTIES.md`, `PLAN-MERGE.md`, `PLAN-AUTOTEST.md`, `doji/PLAN-DOJI-UPGRADE.md`, `MERGE-TEST-MIGRATE-RISK.md`, `MERGE-EXECUTION-PLAN.md`, `FEATURES-V35-VS-V4.md`, skill `compare-customer-vs-release`, thư mục `report/deep/`.
 > Đây là tài liệu tóm tắt cách tiếp cận. Chi tiết từng bước nằm ở các file nguồn. Chưa có thao tác nào chạy trên repo thật.
 
 ## 1. Hai bài toán merge trong repo
@@ -10,7 +10,7 @@
 | Bài toán | kdi, sun, fecon, afo, phulong chạy cùng code v4 nhưng khác branch. Gộp về 1 branch `unified/v4` | Doji ở repo cũ `ngo-backend`/`ngo-frontend` (`deploy/doji`), khác cấu trúc với 7 repo v4 |
 | Chiến lược | Merge thật (không cherry-pick), mỗi repo × mỗi branch nguồn là 1 PR | **Lấy v4 làm nền, port tùy biến Doji lên** (không merge v4 vào `deploy/doji`) |
 | Vì sao | Giữ lịch sử merge để tool quét ticket không báo lệch lại | v4 đổi kiến trúc (tách API core/rfa, `@ngo/core` private, build FE, entity) nên merge thẳng sẽ ra rất nhiều conflict và dễ giữ nhầm bản cũ |
-| Tài liệu chính | `PLAN-MERGE.md`, `PLAN-DIFFICULTIES.md` | `MERGE-EXECUTION-PLAN.md`, `PLAN-DOJI-UPGRADE.md`, `MERGE-TEST-MIGRATE-RISK.md` |
+| Tài liệu chính | `PLAN-MERGE.md`, `PLAN-DIFFICULTIES.md` | `MERGE-EXECUTION-PLAN.md`, `doji/PLAN-DOJI-UPGRADE.md`, `MERGE-TEST-MIGRATE-RISK.md` |
 
 Cả hai track dùng chung một khung: **đo trước, phân loại từng điểm lệch, mỗi điểm một quyết định có chủ, bọc cờ thay vì chọn một bên, kiểm bằng nhiều lớp, có đường lùi.**
 
