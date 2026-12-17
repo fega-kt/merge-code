@@ -3,11 +3,144 @@
 Viết cho: nhóm kỹ thuật + PM chốt phạm vi merge. Ngày đo: 2026-12-15. Chỉ đọc, chưa merge gì, chưa sửa repo nào.
 
 - Bản chuẩn: `origin/v3.0.2` (trùng commit v3.0.1) trong 7 repo `D:/temp7/v4`.
-- Bản Phú Long (V4.PL.0): `origin/V4.PL.0`.
+- Bản Phú Long (V4.PL.0): `origin/V4.PL.0`. **SHA đã ghim và số liệu mới nhất ở mục 0** (đo lại 2026-12-17).
 - Phạm vi: core + rfa (am/dms/tvtl/dataroom/intranet bỏ).
 - Cách so: (A) theo commit (`git log v3.0.2..V4.PL.0`, đọc diff từng commit) và (B) theo code (từng hàm/logic ở file V4.PL.0 đổi; với file conflict so thêm phần v3.0.2 đã đổi cùng vùng kể từ merge-base). Dùng `git cherry` / `merge-tree` để biết "V4.PL.0 thực sự thêm gì lên trên v3.0.2".
 - Chi tiết từng hàm, từng vùng conflict: phụ lục A (core), B (backend-rfa), C (frontend-rfa) trong [report/PL-v3.0.2/](../report/PL-v3.0.2/).
 - Chưa chạy build/tsc/test. Mọi mục ghi "chưa xác minh" là suy từ đọc code.
+
+---
+
+## 0. Cập nhật ngày 2026-12-17 (đọc mục này trước)
+
+Mục 2 và mục 8 bên dưới đo ngày 2026-12-15, **một phần đã cũ**; số liệu và QĐ mới nằm ở mục 0. Quét lại FULL 7 repo theo từng commit và từng hàm; chi tiết ở các phụ lục A, B, C (phần "Cập nhật quét lại ngày 2026-12-17" cuối mỗi file). Số file conflict đã đối chiếu độc lập bằng `git merge-tree`. **Chưa build, chưa chạy test, chưa kiểm registry npm**; nhận định hành vi là từ đọc code, chưa chạy thử.
+
+### 0.1 Ghim commit
+
+> **Đính chính:** `git fetch origin` trơn **không** cập nhật `origin/V4.PL.0` và `origin/v3.0.2` ở các repo này (refspec fetch chỉ có `v2.0.16`), nên lần kiểm đầu trong ngày kết luận sai "không có commit mới". Dùng lệnh ở cuối mục này. Khi merge, dùng đúng SHA bên dưới, không dùng tên nhánh. Chưa tạo tag hay nhánh trên Azure DevOps.
+
+
+| Repo | `V4.PL.0` (SHA đầy đủ) | `v3.0.2` (SHA đầy đủ) |
+|---|---|---|
+| backend-core-entity | `800be08694dcbd765963e3514c6638375c3d6ec3` | `208dbd31c3c5a6b1f25b290485318118829b4ffc` |
+| backend-core-lib | `37ad6fb73b11441d326cc9d69207914074507ac7` | `9f7d3db3d109c8ee04a9aa9cfa2e2d91ec366f11` |
+| backend-core | `9e85226e8adf30897cb89103f4bac0d04467eb1f` | `01fcc5c7d0a5bdecaab82dddfb7ea81360837319` |
+| frontend-core | `32bffa98231de87b800e0489fd10c62ed8edbcf2` | `8b3b26070e18bbcd4f380dff92d5835ca189dbdc` |
+| backend-rfa | `aebcf38bb83d8e53b744586f6fac9fe685e10aa7` | `528faa7ae9cc22d8daa3aee590ec3aa1dc27ef48` |
+| frontend-rfa | `8dff5132dc5803648de90381ac4492aab66e48b8` | `758e4c190cc7d3bd12a6e3d5775fdc1196ecc8a3` |
+| frontend-admin | `95364a3b90ac3c4f5da0cf1010d16dd91019d7fe` | `fd38c1b6ab8123925a270627d3598f0a99558e1f` |
+
+#### Khoảng cách giữa hai nhánh (bỏ merge commit)
+
+| Repo | Merge-base | Chỉ có ở V4.PL.0 | Chưa có ở v3.0.2 (`git cherry`) | Chỉ có ở v3.0.2 |
+|---|---|---|---|---|
+| backend-core-entity | `800be08694` | 0 | 0 | 83 |
+| backend-core-lib | `b57c0cfee0` | 13 | 12 | 400 |
+| backend-core | `049fd2b7a1` | 9 | 9 | 301 |
+| frontend-core | `ec6b1cf72f` | 28 | 26 | 575 |
+| backend-rfa | `4acff83ca5` | 98 | 87 | 290 |
+| frontend-rfa | `a7f903af8a` | 91 | 84 | 495 |
+| frontend-admin | `b264d57ad8` | 2 | 2 | 71 |
+
+```
+git fetch origin V4.PL.0:refs/remotes/origin/V4.PL.0 v3.0.2:refs/remotes/origin/v3.0.2
+git ls-remote origin refs/heads/V4.PL.0 refs/heads/v3.0.2
+```
+
+### 0.2 Số liệu theo repo (tip mới)
+
+| Repo | Commit PL-only (không merge) | Chưa có ở v3.0.2 | File conflict | So với báo cáo cũ |
+|---|---|---|---|---|
+| backend-core-entity | 0 | 0 | 0 | không đổi |
+| backend-core-lib | 13 | 12 | 3 | số commit +5 (#120044), conflict không đổi |
+| backend-core | 9 | 9 | 3 | +2 commit, trong đó `9229150` bị `17fce3d` xóa lại (net 0) |
+| frontend-core | 28 | 26 | 6 | không đổi |
+| backend-rfa | 98 | 87 | **24** | cũ 22: thêm `request.service.ts`, `digi-sign.service.ts` |
+| frontend-rfa | 91 (83 cũ + 8 mới) | 84 | **22** | cũ 19: thêm `request-type.ts`, `05.FormGenerators.tsx`, `UpdatePositionDigitalSignModal.tsx`; thêm hunk ở `00.RFADetail.tsx`, `01.RequestTypeDetail.tsx`, `02.WorkflowTemplateDetail.tsx` |
+| frontend-admin | 2 | 2 | 0 | không đổi |
+| **Tổng** | | | **58 file** (cũ 53) | |
+
+`v3.0.2` đã tiến thêm nhưng **chỉ hạ tầng** (pipeline, docker-compose, env `rfa-platform`, script serve; ticket #120198) nên không thêm conflict logic.
+
+### 0.3 Commit mới của Phú Long sau 2026-12-15
+
+| Ticket | Nội dung | Repo | Nhận định |
+|---|---|---|---|
+| #120044 | `SIGNATURE_TICK_MODE`: tick xanh khi ký | core-lib, core, backend-rfa, frontend-rfa | Mặc định tắt. Ảnh lấy từ AppSetting `SIGNATURE_TICK_IMAGE_URL`; không còn `signature-tick.png` hay base64 cứng ở tip. Bật thì `signatures.signatureUrl` có thể chứa data URI tới 2 MB |
+| #120252 | Hạn chế tải tài liệu khi phiếu đã duyệt | backend-rfa, frontend-rfa | FE phụ thuộc `workflow.canDownloadFiles` do BE trả về |
+| #120248 | Sửa kiểm tra ủy quyền khi `requestTypes` rỗng | backend-rfa | `requestTypes` rỗng giờ break quyền **toàn bộ** phiếu của người ủy quyền (trước: không phiếu nào) |
+| #119952 | Watermark nhiều bước + nhãn trạng thái | backend-rfa, frontend-rfa | Kéo theo 116209 (`isWatermarkApproverStep`, chưa có ở v3.0.2) |
+| #120214 | DMS: người nhận, người ký thực tế, file đính kèm eForm | backend-rfa, frontend-rfa | Thuộc đồng bộ DMS (ngoài phạm vi core + rfa) nhưng cùng file với phần RFA |
+
+Không hàm nào trong các commit mới chồng với code Doji đã nằm trong v3.0.2.
+
+### 0.4 Rủi ro cao nhất (theo thứ tự nên xem)
+
+1. **Bảo mật, `/user/update-digi-sign` (backend-core, `user.controller.ts:465`).** Agent đọc code thấy bản Phú Long mở cho `allowManageSignature` mà không kiểm chủ sở hữu: có thể chiếm hoặc xóa tài khoản ký của người khác và xóa thư mục SharePoint theo đường dẫn client gửi. Mình mới xác nhận route có ở dòng 465, **chưa tự kiểm lỗ hổng**. Giữ `@Permissions(ManageUser)` (QĐ 20) cho đến khi có kiểm chủ sở hữu.
+2. **Build phụ thuộc thứ tự publish.** Phú Long đã publish `@ngo/backend@0.7.83` từ nhánh của họ (dependency cũ: entity 0.1.68, `nj-request-scope`); `v3.0.2` đang 0.7.81. Sau merge nội dung khác hẳn nên phải publish bản mới (đề xuất 0.7.84) và pin cùng lúc ở backend-core, backend-rfa. backend-rfa PL import 3 hàm tick từ core-lib nên core-lib publish trước. `@ngo/core` 2.4.20 của PL thiếu phần Doji, cần 2.4.21.
+3. **Hồi quy ngầm ở `parseFooterTemplate`.** Lấy nguyên helper footer của PL thì `[jobTitle_last_approver]` mất bản sửa `ad02fce` (#111178) của v3.0.2 (`request.service.ts:5098`). Phải chép lại `wfFinal?.completedBy?.user?.jobTitle`.
+4. **`Json.tsx` 112807 (frontend-core).** Lấy nguyên bản PL thì rule `requiredByExpression` của bảng JSON dùng `formData` lúc mount, có thể mất kiểm tra bắt buộc khi Lưu/Trình. Giải theo QĐ 8(b).
+5. **#120252 chỉ chặn một phần và đổi mã lỗi cho mọi khách.** Lỗi 403 ở `createPDFNode`, `createPDFNodeMobile`, `getExportDigitalSignedPage` giờ trả 403 thật thay vì 500. Không phủ `/export-e-form`, `/export-amvn` và các endpoint copy file. FE thiếu BE mà bật cờ thì chặn cả người được phép.
+6. **#120214 DMS:** payload gửi DMS đổi cho mọi khách có `creatDms` (thêm `transferMode`, `preRenderedFooter`); `getDmsReceiverFields` có `rejectUnauthorized:false` (tắt kiểm chứng chỉ TLS).
+7. **`UpdatePositionDigitalSignModal`** chồng với Bug 117428 của v3.0.2: phần tính kích thước chữ ký lấy bản v3.0.2.
+8. **Số đếm sidebar về 0:** DAL đổi `count.paginate.count` thành `count.count`; chèn `$limit` mà không đổi cách đọc thì số đếm sidebar về 0.
+9. **`startWorkflow` có 2 caller;** caller ECM không có try/catch nên webhook bị bỏ qua khi lỗi (liên quan QĐ 2).
+10. **Điều kiện `missingDepartments.length` (N11)** của PL đảo ý, chặn tạo tài khoản kiêm nhiệm: giữ `=== 0` (QĐ 18).
+
+### 0.5 Sai lệch so với báo cáo cũ
+
+| Mục | Báo cáo cũ | Thực tế sau quét lại |
+|---|---|---|
+| Bug 111620 (search race) | "đã có ở v3.0.2" | **Chưa có** |
+| QĐ 29 banner lỗi khi ẩn tab Thiết lập chung | nói quá | Thanh đỏ trên cùng vẫn hiện, chỉ phần "Xem chi tiết" nằm trong tab bị ẩn |
+| 119082 "chặn ký mọi lần mở" (R3) | Cao | Giả thuyết không đứng vững (React 17 render đồng bộ), hạ xuống Trung bình |
+| QĐ 9 route `/open/rfa/{id}` | điều kiện "xác nhận FE có route" | FE **không có** route này ở cả hai nhánh: điều kiện chưa thỏa |
+| QĐ 19 fallback chữ ký | `userIds` rỗng | Ca khác biệt thật là `userIds` có nhưng không tìm thấy user |
+| R7 | `forwardRef`, `nextData` | `forwardRef` thiếu ở reject/return/start (skip đã có); `nextData.statusEn` khả năng cao không lỗi biên dịch |
+| R3, R6 | thuộc backend-rfa | Không thuộc backend-rfa; R5 thuộc backend-core |
+| QĐ 22, R4 (version) | giữ v3.0.2 hoặc bump theo 2.4.21 | Bị thay: `@ngo/backend` phải là bản mới sau merge |
+| Số 130 commit frontend-rfa | 130 | Gồm 47 merge commit; thực 83 (nay 91) |
+| `eb5d46cc` (`wfStageEdit`) | — | Có 3 hunk im lặng (git không báo) |
+| `customStatusEn` | — | Sót thêm ở approve và skip nhánh `returnToRequester` (4 chỗ) |
+
+Các QĐ cũ 11, 13, 14, 15 giữ nguyên; 1, 2, 3, 7, 9, 10, 12, 16 cần bổ sung mô tả; 4, 5, 6, 17, 18 không thuộc backend-rfa.
+
+### 0.6 QĐ 1 (dedupe "Bỏ qua nếu trùng"): cần bạn chọn
+
+Hàm `removeDuplicateSteps` duyệt các bước từ dưới lên; bước nào có tích `skipWhenDuplicate` thì bỏ người duyệt đã xuất hiện ở bước sau, hết người thì bỏ cả bước. Có 4 công thức, khác nhau ở chỗ **bước sau nào được tính là "đã xuất hiện"** (đã đọc lại code FE ở cả hai nhánh ngày 2026-12-17):
+- **F1** = chỉ tính bước sau **có tích**: BE `v3.0.2` (`workflow-start.service.ts:771`) và FE Phú Long (`commons/misc/workflow-step.ts` và `workflow-rule-service.ts:847`, dòng `seen` có `.filter(s => s.skipWhenDuplicate)`).
+- **F2** = tính **mọi** bước sau: FE `v3.0.2` (`workflow-rule-service.ts:1273`, dòng `acc.flatMap(...)` không lọc).
+- **F3** = BE Phú Long: tính mọi bước sau, nhưng nếu trùng bước sau không tích thì giữ nguyên bước.
+- Hệ quả: ngay trong `v3.0.2`, FE (xem trước, F2) và BE (chạy thật, F1) đã tính khác nhau; trong Phú Long FE là F1 còn BE là F3, cũng lệch nhau. Dù chọn phương án nào cũng phải áp cho cả FE và BE để thống nhất.
+
+Báo cáo cũ (mục 8) đề xuất (b) = F1 áp thống nhất cho FE `workflow-step.ts`, FE `workflow-rule-service.ts:1273`, BE `workflow-start.service.ts`. Đề xuất này khớp với kết quả đọc lại code. Ví dụ số K1 đến K7 (mô phỏng bằng Node, chưa chạy hệ thống thật) ở phụ lục B (mục D.1 phần cập nhật) và phụ lục C (mục D phần cập nhật).
+
+### 0.7 QĐ mới đề xuất (nối tiếp 32 QĐ; chưa duyệt)
+
+Các agent đánh số trùng nhau, nên đây là bản gộp đánh số lại.
+
+| QĐ | Chủ đề | Đề xuất |
+|---|---|---|
+| 33 | #120044 `SIGNATURE_TICK_MODE` | Mang, mặc định tắt; thêm `SIGNATURE_TICK_MODE`, `SIGNATURE_TICK_IMAGE_URL` vào checklist; tiên quyết core-lib mới; test data URI 2 MB |
+| 34 | #120252 hạn chế tải | Mang FE + BE cùng đợt, ghi rõ chỉ chặn một phần; test người được phép; khách bật `HIDE_WORKFLOW_GENERAL_TAB` sẽ không cấu hình được |
+| 35 | #120248 ủy quyền | Mang; test trước một ca ủy quyền không chọn loại phiếu |
+| 36 | #119952 watermark nhiều bước | Mang cùng 116209; chép lại `jobTitle_last_approver`; thống nhất `resolveDmsSigner` với watermark |
+| 37 | #120214 DMS | Mang UI + BE, UI chỉ hiện khi tick `creatDms`; giữ payload cũ cho khách khác; sửa `rejectUnauthorized:false` |
+| 38 | Version package | Thay QĐ 22: publish `@ngo/backend` bản mới (đề xuất 0.7.84, cần kiểm registry), `@ngo/core` 2.4.21; pin đồng bộ backend-core, backend-rfa, frontend-rfa, frontend-admin |
+| 39 | `UpdatePositionDigitalSignModal` | Giải theo v3.0.2 (Bug 117428) |
+| 40 | `/user/update-digi-sign` | Thay QĐ 20: giữ `@Permissions(ManageUser)` + kiểm chủ sở hữu (`dataDelete`/`digiUserData`) |
+| 41 | Fallback `validSigns` | Siết theo ca thật (QĐ 19 chỉnh): trả mảng rỗng khi không tìm thấy user |
+| 42 | Định dạng ngày Excel user `DD/MM/YYYY HH:mm` (112754) | Đổi cho mọi khách: cần báo trước |
+| 43 | Dấu `*` bảng JSON chỉ xét rule đầu tiên (112807) | Chấp nhận hoặc nâng cấp trong bản gộp QĐ 8(b) |
+| 44 | Script `build` core-lib | Rà lại khi publish bản mới |
+| 45 | Route `/open/rfa/{id}` | Thêm vào FE trước khi bật `APP_LINK_BASE_URL` (QĐ 9) |
+
+### 0.8 Điều kiện trước khi merge
+
+1. Chốt QĐ 1 và duyệt các QĐ 33 đến 45; các QĐ cũ 1 đến 32 vẫn chờ duyệt.
+2. Kiểm registry npm: `@ngo/backend` 0.7.83 và `@ngo/core` 2.4.20 đã publish chưa; bản kế tiếp còn trống không.
+3. Có khóa API viết cứng trong `.azure-pipelines/azure-pipelines.claude.yml` ở nhiều repo (cả hai nhánh): thu hồi và chuyển sang variable group (QĐ 30). Không chép giá trị vào tài liệu.
+4. Thứ tự merge không đổi: core-lib, backend-core (publish `@ngo/backend`), frontend-core (publish `@ngo/core` 2.4.21), backend-rfa, frontend-rfa, frontend-admin.
 
 ---
 
@@ -22,7 +155,7 @@ Viết cho: nhóm kỹ thuật + PM chốt phạm vi merge. Ngày đo: 2026-12-1
 
 ---
 
-## 2. Số liệu theo repo
+## 2. Số liệu theo repo (đo 2026-12-15, **đã cũ**, xem mục 0.2)
 
 | Repo | Commit V4.PL.0 (không merge) | Net lên v3.0.2 | Conflict | Ghi chú |
 |---|---|---|---|---|
@@ -199,7 +332,7 @@ Viết cho: nhóm kỹ thuật + PM chốt phạm vi merge. Ngày đo: 2026-12-1
 
 ---
 
-## 8. Danh sách QUYẾT ĐỊNH CẦN CHỐT
+## 8. Danh sách QUYẾT ĐỊNH CẦN CHỐT (QĐ 1-32; QĐ 33-45 và các QĐ đổi ở mục 0.7)
 
 Đề xuất = khuyến nghị của tôi sau khi đọc code; mục nào ghi "hỏi V4.PL.0/AFT" là nghiệp vụ, không tự quyết được.
 
