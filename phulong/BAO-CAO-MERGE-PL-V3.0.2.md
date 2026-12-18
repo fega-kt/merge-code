@@ -1,13 +1,57 @@
 # Báo cáo merge Phú Long (V4.PL.0) lên v3.0.2
 
-Viết cho: nhóm kỹ thuật + PM chốt phạm vi merge. Ngày đo: 2026-12-15. Chỉ đọc, chưa merge gì, chưa sửa repo nào.
+Viết cho: nhóm kỹ thuật + PM chốt phạm vi merge. Ngày đo: 2026-12-15. **Đã merge ngày 2026-12-18 (staged, chưa commit): xem mục 0.0.** Các mục 0.1 đến 11 là phân tích trước merge.
 
 - Bản chuẩn: `origin/v3.0.2` (trùng commit v3.0.1) trong 7 repo `D:/temp7/v4`.
 - Bản Phú Long (V4.PL.0): `origin/V4.PL.0`. **SHA đã ghim và số liệu mới nhất ở mục 0** (đo lại 2026-12-17).
 - Phạm vi: core + rfa (am/dms/tvtl/dataroom/intranet bỏ).
 - Cách so: (A) theo commit (`git log v3.0.2..V4.PL.0`, đọc diff từng commit) và (B) theo code (từng hàm/logic ở file V4.PL.0 đổi; với file conflict so thêm phần v3.0.2 đã đổi cùng vùng kể từ merge-base). Dùng `git cherry` / `merge-tree` để biết "V4.PL.0 thực sự thêm gì lên trên v3.0.2".
 - Chi tiết từng hàm, từng vùng conflict: phụ lục A (core), B (backend-rfa), C (frontend-rfa) trong [report/PL-v3.0.2/](../report/PL-v3.0.2/).
-- Chưa chạy build/tsc/test. Mọi mục ghi "chưa xác minh" là suy từ đọc code.
+- Chưa chạy build/tsc/test sau merge (xem mục 0.0). Mọi mục ghi "chưa xác minh" là suy từ đọc code.
+
+---
+
+## 0.0 Kết quả merge ngày 2026-12-18 (đọc đầu tiên)
+
+**Trạng thái:** đã merge `origin/V4.PL.0` vào `origin/v3.0.2` ở 6 repo (backend-core-entity không có gì để merge). Mọi thay đổi nằm ở **dạng staged, chưa commit**, trong worktree `D:\temp7\_work\<repo>` (nhánh `merge/V4.PL.0-into-v3.0.2`, HEAD vẫn ở đầu `v3.0.2`). Không còn file xung đột, không còn conflict marker. Chưa push, chưa publish npm.
+
+| Repo | File đổi (staged) | +/- dòng |
+|---|---|---|
+| backend-core-lib | 9 | +630 / -144 |
+| backend-core | 4 | +26 / -4 |
+| frontend-core | 17 | +1347 / -22 |
+| backend-rfa | 64 | +3378 / -433 |
+| frontend-rfa | 92 | +3506 / -1428 |
+| frontend-admin | 6 | +49 / -16 |
+
+**Chưa làm (sẽ làm sau):** build/tsc, chạy E2E bằng RFA-V4 sau merge, UAT các mục thủ công, query migrate chữ ký nội bộ (QĐ 17), commit/push (chờ bạn review).
+- tsc đã chạy riêng core-lib (qua). backend-rfa từng báo 23 lỗi: 10 lỗi cần core-lib đã merge, 13 lỗi còn lại có vẻ có sẵn ở v3.0.2 (chưa chạy tsc trên v3.0.2 để xác nhận). Sau các sửa đổi gần đây chưa chạy lại; frontend-rfa/admin/core chưa kiểm.
+- Baseline E2E trên v3.0.2 (RFA-V4): 59 pass, 1 fail có sẵn (FL-11-S11, #119798).
+
+### Kết quả chốt 45 QĐ (cột CHỐT / Ghi chú trong `CHOT-QUYET-DINH-PL.xlsx` là bản cuối)
+
+| QĐ | Đã áp dụng trong bản merge |
+|---|---|
+| 1, 3, 6, 8, 10, 19, 26, 42, 43, 45 | Lấy code Phú Long |
+| 2 | Code PL: `startWorkflow` throw khi lỗi (`workflow-actions.controller`) |
+| 4 | Giữ v3.0.2 và khôi phục 3 hunk `wfStageEdit` trong `00.RFADetail.tsx` |
+| 5 | Giữ v3.0.2: CONTAIN dùng `or` (Bug 110942, 2026-05-28, chỉ có ở v3.0.2; PL chỉ có bản `and` cũ hơn là Bug 110362) |
+| 7 | (b) gộp count sidebar; mặc định `COUNT_SIDEBAR_CACHE_TTL`=30, `COUNT_SIDEBAR_MAX_COUNT`=0 |
+| 9, 27, 45 | **Không mang Task #119011** (đổi ý ngày 2026-12-18, thay các QĐ 9/27/45 đã chốt trước đó): bỏ `APP_LINK_BASE_URL`, link `/open/rfa/{id}`, `buildRfaEmailLink`, `MobileAppPromotion` và enum `MOBILE_APP_PROMOTION`. backend-rfa (email.service, 2 job mail, helper), frontend-core (component, enum, i18n ns) và `App.tsx` của frontend-rfa đã trả về v3.0.2. Email vẫn dùng link web cũ |
+| 11 | (b) `workEmail \|\| loginName` ở `workflow-sendemail.service` |
+| 12, 14, 16, 25 | (a) |
+| 13 | (b) job cần `ENABLE_JOB_UPDATE_USER_HANDLE` |
+| 15 | Job `skip-task-overdue`: thêm AppSetting `SKIP_TASK_OVERDUE_OFFSET_HOURS`, mặc định 0 (= code PL `<= now`). Muốn giữ hành vi cũ +7h của v3.0.2 thì đặt 7. **Khách khác mất mức +7h cũ nếu không đặt key** |
+| 17 | Chỉ merge code `active` của core-lib. Migrate `digi-sign-accounts` INTERNAL cũ bằng query **sau merge** |
+| 18 | Không làm gì (khách tự nâng Mongo) |
+| 20, 40 | Giữ logic PL (commit `8700958`, 2026-10-23): `ManageUser \|\| allowManageSignature`; người không có `ManageUser` bị ép `updateUserId` = id của chính mình. **Thêm một bước kiểm ngoài PL** ở `user.service.ts` (`updateDigiSignatures`): `recycle()` (cả `digiUserData` lẫn `dataDelete`) và `files.add` chỉ thao tác với file nằm trong `UserSignatures/{updateUserId}`. Đã tsc qua, chưa test chạy thật |
+| 24 | Dockerfile v3.0.2 (vips, g++) + `--dns-result-order=ipv4first` |
+| 33, 34, 35 | Mang (#120044, #120252, #120248) |
+| 36 | Mang #119952 watermark nhiều bước; `[jobTitle_last_approver]` dùng `wfFinal?.completedBy?.user?.jobTitle`; **bỏ phần "DMS footer"** (`buildPreRenderedFooterForDms`, `DmsPreRenderedFooter`) |
+| 37 | **Không mang #120214 (DMS)**: BE (request-type controller/validation/entity/service, `integration.service.ts`) và FE (`request-type.ts`, `07.IntergarionTab.tsx`, hunk trong `01.RequestTypeDetail.tsx`) về v3.0.2 |
+| 22, 23, 28, 30, 32, 38, 44 | Bỏ qua. `@ngo/backend` giữ 0.7.81, `@ngo/core` giữ 2.4.19; người publish npm là bạn |
+
+Khác với đề xuất cũ ở mục 0.7: QĐ 37 không mang, QĐ 38 không bump version, QĐ 40 giữ code PL, QĐ 45 không cần thêm route FE.
 
 ---
 
@@ -76,7 +120,7 @@ Không hàm nào trong các commit mới chồng với code Doji đã nằm tron
 
 ### 0.4 Rủi ro cao nhất (theo thứ tự nên xem)
 
-1. **Bảo mật, `/user/update-digi-sign` (backend-core, `user.controller.ts:465`).** Agent đọc code thấy bản Phú Long mở cho `allowManageSignature` mà không kiểm chủ sở hữu: có thể chiếm hoặc xóa tài khoản ký của người khác và xóa thư mục SharePoint theo đường dẫn client gửi. Mình mới xác nhận route có ở dòng 465, **chưa tự kiểm lỗ hổng**. Giữ `@Permissions(ManageUser)` (QĐ 20) cho đến khi có kiểm chủ sở hữu.
+1. **Bảo mật, `/user/update-digi-sign` (backend-core, `user.controller.ts:462`).** *Đã đọc lại 2026-12-18, mô tả cũ quá nặng.* Bản PL ép `updateUserId` = id người gọi nếu không có `ManageUser`, nên không chiếm được chữ ký của người khác. Lỗ hổng còn lại là đường dẫn file (`signatureUrl`, `fullInfoSignatureUrl`) do client gửi vào `recycle()` và `files.add`. Đã bịt ở bản merge (xem QĐ 20/40 trong mục 0.0).
 2. **Build phụ thuộc thứ tự publish.** Phú Long đã publish `@ngo/backend@0.7.83` từ nhánh của họ (dependency cũ: entity 0.1.68, `nj-request-scope`); `v3.0.2` đang 0.7.81. Sau merge nội dung khác hẳn nên phải publish bản mới (đề xuất 0.7.84) và pin cùng lúc ở backend-core, backend-rfa. backend-rfa PL import 3 hàm tick từ core-lib nên core-lib publish trước. `@ngo/core` 2.4.20 của PL thiếu phần Doji, cần 2.4.21.
 3. **Hồi quy ngầm ở `parseFooterTemplate`.** Lấy nguyên helper footer của PL thì `[jobTitle_last_approver]` mất bản sửa `ad02fce` (#111178) của v3.0.2 (`request.service.ts:5098`). Phải chép lại `wfFinal?.completedBy?.user?.jobTitle`.
 4. **`Json.tsx` 112807 (frontend-core).** Lấy nguyên bản PL thì rule `requiredByExpression` của bảng JSON dùng `formData` lúc mount, có thể mất kiểm tra bắt buộc khi Lưu/Trình. Giải theo QĐ 8(b).
@@ -94,7 +138,7 @@ Không hàm nào trong các commit mới chồng với code Doji đã nằm tron
 | Bug 111620 (search race) | "đã có ở v3.0.2" | **Chưa có** |
 | QĐ 29 banner lỗi khi ẩn tab Thiết lập chung | nói quá | Thanh đỏ trên cùng vẫn hiện, chỉ phần "Xem chi tiết" nằm trong tab bị ẩn |
 | 119082 "chặn ký mọi lần mở" (R3) | Cao | Giả thuyết không đứng vững (React 17 render đồng bộ), hạ xuống Trung bình |
-| QĐ 9 route `/open/rfa/{id}` | điều kiện "xác nhận FE có route" | FE **không có** route này ở cả hai nhánh: điều kiện chưa thỏa |
+| QĐ 9 route `/open/rfa/{id}` | điều kiện "xác nhận FE có route" | FE không có route này ở cả hai nhánh, **và không cần**: đây là link mobile (Task #119011), chốt 2026-12-18 |
 | QĐ 19 fallback chữ ký | `userIds` rỗng | Ca khác biệt thật là `userIds` có nhưng không tìm thấy user |
 | R7 | `forwardRef`, `nextData` | `forwardRef` thiếu ở reject/return/start (skip đã có); `nextData.statusEn` khả năng cao không lỗi biên dịch |
 | R3, R6 | thuộc backend-rfa | Không thuộc backend-rfa; R5 thuộc backend-core |
@@ -133,7 +177,7 @@ Các agent đánh số trùng nhau, nên đây là bản gộp đánh số lại
 | 42 | Định dạng ngày Excel user `DD/MM/YYYY HH:mm` (112754) | Đổi cho mọi khách: cần báo trước |
 | 43 | Dấu `*` bảng JSON chỉ xét rule đầu tiên (112807) | Chấp nhận hoặc nâng cấp trong bản gộp QĐ 8(b) |
 | 44 | Script `build` core-lib | Rà lại khi publish bản mới |
-| 45 | Route `/open/rfa/{id}` | Thêm vào FE trước khi bật `APP_LINK_BASE_URL` (QĐ 9) |
+| 45 | Route `/open/rfa/{id}` | ~~Thêm vào FE~~ **Không cần**: link mobile, chốt lấy PL (2026-12-18) |
 
 ### 0.8 Điều kiện trước khi merge
 
@@ -284,8 +328,9 @@ Các agent đánh số trùng nhau, nên đây là bản gộp đánh số lại
 | Key | Cần làm | Nguồn |
 |---|---|---|
 | `ENABLE_JOB_UPDATE_USER_HANDLE` | **bật `true`** (nếu thiếu, job ngừng) | BE rfa |
-| `APP_LINK_BASE_URL` | HTTPS; chỉ bật khi FE có route `/open/rfa/{id}`; rỗng = link cũ. Nơi dùng ở backend-core/FE chưa xác minh | BE rfa, core |
-| `MOBILE_APP_PROMOTION` (JSON) | seed khi app mount `MobileAppPromotion`; BE chỉ khai báo enum | core |
+| ~~`APP_LINK_BASE_URL`~~ | **Không còn** (bỏ #119011 ngày 2026-12-18) | — |
+| `SKIP_TASK_OVERDUE_OFFSET_HOURS` | **Mới (QĐ 15).** Số giờ lệch của job skip-task-overdue; mặc định 0; đặt 7 để giữ hành vi cũ của v3.0.2 | BE rfa jobs |
+| ~~`MOBILE_APP_PROMOTION`~~ | **Không còn** (bỏ #119011) | — |
 | `HIDE_WORKFLOW_GENERAL_TAB` | bật nếu muốn ẩn tab | FE rfa |
 | `ENABLE_ACTIVITY_REQUEST_TEXT` | mặc định tắt; **bật để giữ chữ "tờ trình"** | FE rfa |
 | `ENABLE_PEOPLEPICKER_RECENT_CACHE` | bật nếu V4.PL.0 cần giữ hành vi recent cũ | frontend-core (v3.0.2) |
